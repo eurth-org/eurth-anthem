@@ -27,7 +27,7 @@ describe('the link', () => {
           let anthem = generate(bank, settings, Math.floor(rand() * 1e9), { lexicon: lex }).anthem;
           anthem = setLock(typeLine(anthem, { stanza: 0, line: 2 }, 'A line of my own, with “quotes” & <tags>'), { stanza: 0, line: 0 }, true);
           const back = fromLinkState(throughJson(toLinkState(settings, anthem)));
-          expect(back).toEqual({ settings, anthem });
+          expect(back).toEqual({ settings, anthem, tune: null });
         }
       }
     }
@@ -35,7 +35,7 @@ describe('the link', () => {
 
   it('leaves the defaults out, so a fresh page has a plain address', () => {
     expect(toLinkState(DEFAULT_SETTINGS, null)).toEqual({});
-    expect(fromLinkState({})).toEqual({ settings: cleanSettings(DEFAULT_SETTINGS), anthem: null });
+    expect(fromLinkState({})).toEqual({ settings: cleanSettings(DEFAULT_SETTINGS), anthem: null, tune: null });
   });
 
   it('stays short enough to share', () => {

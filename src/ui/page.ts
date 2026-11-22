@@ -14,6 +14,7 @@ import { KIND_PATTERN, METRES, METRE_IDS, SCHEME_IDS, schemeFor, type LineKind }
 import { anthemFromLyrics, mottoFits, readProfile, suggestedWords } from '../anthem/profile.ts';
 import { cleanWord, scanWord, spellOut, tokenise } from '../anthem/scan.ts';
 import { HIDDEN_THEMES, MOODS, THEMES, listInWords, type Theme } from '../anthem/themes.ts';
+import type { Tune } from '../anthem/tune.ts';
 
 // ------------------------------------------------------------------------------------------ notes
 
@@ -186,7 +187,7 @@ export function sungTimes(anthem: Anthem): number[][] {
 // -------------------------------------------------------------------------------------- arriving
 
 /** The settings and the anthem a link's `d` holds, or null. Never throws. */
-export function fromParam(text: string | null | undefined): { settings: Settings; anthem: Anthem | null } | null {
+export function fromParam(text: string | null | undefined): { settings: Settings; anthem: Anthem | null; tune: Tune | null } | null {
   const state = decodeState(text);
   return state ? fromLinkState(state.value, state.version) : null;
 }

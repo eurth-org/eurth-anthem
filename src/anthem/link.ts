@@ -10,6 +10,7 @@ import { MOOD_IDS, ROLES } from './bank/types.ts';
 import { MAX_LINE_LENGTH, MAX_TITLE_LENGTH } from './edit.ts';
 import { DEFAULT_SETTINGS, MAX_VERSES, cleanSettings, type Anthem, type Line, type Settings, type Stanza } from './generate.ts';
 import { LINE_KINDS, METRES, METRE_IDS, SCHEME_IDS, type LineKind } from './metre.ts';
+import { KEYS, cleanTune, type Tune } from './tune.ts';
 
 export const LINK_VERSION = 1;
 
@@ -41,10 +42,46 @@ export interface LinkState {
   y?: number;
   /** stanzas */
   s?: PackedStanza[];
+  /** the tune: key, sway (0 in four, 1 in three), tempo, and each part's notes */
+  u?: PackedTune;
+}
+
+/** A part's notes: its kind of stanza, its line shapes, and a letter a note, a dot between lines. */
+type PackedPart = [type: 'v' | 'c', kinds: string, notes: string];
+type PackedTune = [key: number, feel: number, bpm: number, parts: PackedPart[]];
+
+/** A note as one letter: the keynote is m, the step above it n, the step below it l. */
+const NOTE_BASE = 109;
+
+function packTune(tune: Tune): PackedTune {
+  return [
+    Math.max(0, KEYS.findIndex((k) => k.id === tune.key)),
+    tune.feel === 'triple' ? 1 : 0,
+    tune.bpm,
+    tune.parts.map((part) => [part.type === 'chorus' ? 'c' : 'v', part.kinds.map((kind) => LINE_KINDS.indexOf(kind)).join(''), part.lines.map((line) => line.map((d) => String.fromCharCode(NOTE_BASE + d)).join('')).join('.')]),
+  ];
+}
+
+function unpackTune(raw: unknown): Tune | null {
+  if (!Array.isArray(raw) || raw.length !== 4 || !Array.isArray(raw[3])) return null;
+  const [key, feel, bpm, parts] = raw as [unknown, unknown, unknown, unknown[]];
+  return cleanTune({
+    key: typeof key === 'number' ? KEYS[key]?.id : undefined,
+    feel: feel === 1 ? 'triple' : 'duple',
+    bpm,
+    parts: parts.map((part) => {
+      if (!Array.isArray(part) || typeof part[1] !== 'string' || typeof part[2] !== 'string' || part[2].length > 80) return null;
+      return {
+        type: part[0] === 'c' ? 'chorus' : 'verse',
+        kinds: [...part[1]].map((code) => LINE_KINDS[Number(code)]),
+        lines: part[2].split('.').map((line) => [...line].map((ch) => ch.charCodeAt(0) - NOTE_BASE)),
+      };
+    }),
+  });
 }
 
 /** The settings and the anthem as a link carries them. Defaults are left out. */
-export function toLinkState(rawSettings: Settings, anthem: Anthem | null): LinkState {
+export function toLinkState(rawSettings: Settings, anthem: Anthem | null, tune: Tune | null = null): LinkState {
   const s = cleanSettings(rawSettings);
   const state: LinkState = {};
   if (s.country !== '') state.c = s.country;
@@ -64,6 +101,8 @@ export function toLinkState(rawSettings: Settings, anthem: Anthem | null): LinkS
       stanza.kinds.map((kind) => LINE_KINDS.indexOf(kind)).join(''),
       stanza.lines.map((line) => [line.text, ROLE_CODES[ROLES.indexOf(line.role)] ?? 's', (line.typed ? 1 : 0) + (line.locked ? 2 : 0)]),
     ]);
+    // A tune belongs to its anthem: without the words there is nothing to sing it to.
+    if (tune && tune.parts.length > 0) state.u = packTune(tune);
   }
   return state;
 }
@@ -97,10 +136,11 @@ function unpackStanza(raw: unknown): Stanza | null {
 }
 
 /**
- * Reads a link's state back into settings and an anthem. Never throws. Null when the value isn't
- * a state at all; an anthem of null when the state holds settings only.
+ * Reads a link's state back into settings, an anthem and its tune. Never throws. Null when the
+ * value isn't a state at all; an anthem of null when the state holds settings only; a tune of
+ * null when the link has none, or one that can't be read (the page then writes one).
  */
-export function fromLinkState(value: unknown, version: number = LINK_VERSION): { settings: Settings; anthem: Anthem | null } | null {
+export function fromLinkState(value: unknown, version: number = LINK_VERSION): { settings: Settings; anthem: Anthem | null; tune: Tune | null } | null {
   if (version !== LINK_VERSION || !isObject(value)) return null;
   const strings = (list: unknown) => (Array.isArray(list) ? list.filter((item): item is string => typeof item === 'string') : []);
   let settings = cleanSettings({
@@ -133,5 +173,5 @@ export function fromLinkState(value: unknown, version: number = LINK_VERSION): {
       }
     }
   }
-  return { settings, anthem };
+  return { settings, anthem, tune: anthem ? unpackTune(value.u) : null };
 }
