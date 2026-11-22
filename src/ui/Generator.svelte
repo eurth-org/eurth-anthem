@@ -1,22 +1,29 @@
 <script lang="ts">
   /*
    * The generator: one Svelte component, hydrated on the start page.
-   *   - The form on the left is a draft. "Write lyrics" writes an anthem from it; nothing is
-   *     rewritten behind the person's back.
-   *   - The sheet on the right is the anthem. In "Edit lines" every line can be typed over,
-   *     written again or locked, with its syllable count beside it in words.
+   *   - The form on the left is a draft, in three cards that are steps to take in order.
+   *     "Write lyrics" writes an anthem from it; nothing is rewritten behind the person's back.
+   *     Random rolls the settings and writes at once.
+   *   - On the right, one card per thing shown: the anthem (in "Edit lines" every line can be
+   *     typed over, written again or locked, with its syllable count beside it in words), the
+   *     tune, "Save & share" and "Export", as the handbook has them.
    *   - The anthem lives in its link (the words themselves, not a seed) and in the nation's
    *     profile file. Nothing is stored.
    *   - The phrase bank arrives as one file after the page; the pronunciation dictionary as
    *     another, read a piece at a time so that typing never waits for it.
    * Only tokens and eu- classes: no colour, font or spacing of its own.
    */
-  import { faCheck, faCopy, faDownload, faFeather, faPen, faPlus, faPrint, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
+  import { faMarkdown, faWikipediaW } from '@fortawesome/free-brands-svg-icons';
+  import { faAlignLeft, faCheck, faFeather, faFileExport, faFlag, faMountainSun, faPlus, faPrint, faRulerHorizontal, faScroll, faShareNodes, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
   import { createProfile, getSection, setSection, type EurthProfile } from '@eurth/profile';
   import ProfileButtons from '@eurth/profile/ProfileButtons.svelte';
   import { calm, copyText, download, fileSlug, getPrefs, onPrefs, pictureFilename, resolveColors, stateLink, stateToLocation, svgToPicture, toast } from '@eurth/style';
+  import ExportPanel, { type ExportFormat } from '@eurth/style/components/ExportPanel.svelte';
   import Icon from '@eurth/style/components/Icon.svelte';
+  import Line from '@eurth/style/components/Line.svelte';
+  import RandomButton from '@eurth/style/components/RandomButton.svelte';
   import ShareButtons from '@eurth/style/components/ShareButtons.svelte';
+  import { lineClipboard, lineDownloadOutline, lineEdit } from '@eurth/style/line';
   import tokens from '@eurth/style/tokens.json';
   import { onMount, tick, untrack } from 'svelte';
   import type { Bank } from '../anthem/bank/types.ts';
@@ -38,7 +45,7 @@
   import LineRow from './LineRow.svelte';
   import { playback } from './playback.svelte.ts';
   import TuneCard from './TuneCard.svelte';
-  import { MAX_SYLLABLES, addOwnTheme, fromParam, fromProfile, mainOf, mottoPlace, noteInWords, resultNotes, sayIt, singMotto, splitWords, stanzaName, stressFor, stressInWords, sungTimes, wordsToSay } from './page.ts';
+  import { MAX_SYLLABLES, addOwnTheme, anthemMarkdown, fromParam, fromProfile, mainOf, mottoPlace, noteInWords, randomSettings, resultNotes, sayIt, singMotto, splitWords, stanzaName, stressFor, stressInWords, sungTimes, wordsToSay } from './page.ts';
 
   // Passed in by the page: browser code never imports eurth.config.mjs (see the note there).
   let {
@@ -122,6 +129,15 @@
     return setSection(base, 'anthem', anthemSection(anthem, written, home, getSection(base, 'anthem')) as never);
   });
 
+  // The anthem as text, for the Export card: Markdown first (the forum takes it), then wikitext
+  // for a wiki page, then the words alone.
+  const fileName = $derived(`${fileSlug(written.country, 'anthem')}-anthem`);
+  const formats: ExportFormat[] = [
+    { id: 'markdown', label: 'Markdown', icon: faMarkdown, extension: 'md', type: 'text/markdown', help: 'For a post on the Eurth forum, or a wiki that takes Markdown: the anthem stanza by stanza, and the link that brings it back.', make: () => anthemMarkdown(anthem, written, link, siteName) },
+    { id: 'wikitext', label: 'Wikitext', icon: faWikipediaW, extension: 'txt', type: 'text/plain', help: 'For your nation’s page on IIWiki or any MediaWiki: an anthem section with the lyrics in a table.', make: () => wikitext(anthem, written) },
+    { id: 'text', label: 'Plain text', icon: faAlignLeft, extension: 'txt', type: 'text/plain', help: 'The words alone, with the title and a heading over each stanza.', make: () => lyricsSheet(anthem, written) },
+  ];
+
   // ------------------------------------------------------------------- the bank and the dictionary
 
   function loadBank(): Promise<Bank | null> {
@@ -198,26 +214,30 @@
     };
   });
 
-  async function write(saying = '') {
+  /**
+   * Writes an anthem from settings and puts it on the sheet. `fresh` starts over: nothing the
+   * person typed or locked is kept, and the tune is new as well.
+   */
+  async function compose(next: Settings, fresh: boolean, saying = '') {
     if (busy) return;
     busy = true;
     const b = await loadBank();
     if (!b) {
       busy = false;
-      toast('The phrase bank didn’t arrive. Check your connection and press Write lyrics again.');
+      toast('The phrase bank didn’t arrive. Check your connection and try again.');
       return;
     }
     // The person's own words scan best with the dictionary, but nobody waits long for it.
     const l = lexLoaded ? lex : await Promise.race([loadLexicon(), pause(400).then(() => lex)]);
-    const next = cleanSettings(form);
+    const keep = fresh ? undefined : anthem;
     seed += 1;
-    let result = generate(b, next, seed, { lexicon: l, keep: anthem });
+    let result = generate(b, next, seed, { lexicon: l, keep });
     // The person's own words don't always find a line at the first go. An anthem takes a
     // moment to write, so write a few more and keep the one that seats the most of them.
     const lacking = (r: typeof result) => r.unplaced.length + (r.notes.some((n) => n.kind === 'short') ? 10 : 0);
     for (let n = 0; n < 30 && lacking(result) > 0; n += 1) {
       seed += 1;
-      const other = generate(b, next, seed, { lexicon: l, keep: anthem });
+      const other = generate(b, next, seed, { lexicon: l, keep });
       if (lacking(other) < lacking(result)) result = other;
     }
     const tell = resultNotes(result, next);
@@ -226,10 +246,10 @@
       if (off > 0) tell.push(`${off === 1 ? 'One line you kept no longer fits' : `${off} lines you kept no longer fit`} the metre or the rhyme. ${off === 1 ? 'It is' : 'They are'} left as you wrote ${off === 1 ? 'it' : 'them'}: see Edit lines.`);
     }
     // The tune keeps the melodies it has and gains one for any new shape of stanza; a new mood
-    // changes how it moves, not its notes.
+    // changes how it moves, not its notes. Starting over, the tune is new too.
     playback.stop();
-    const sameMood = next.mood === written.mood;
-    tune = { ...completeTune(tune, result.anthem, seed), ...(sameMood ? {} : { feel: feelFor(next.mood), bpm: tempoFor(next.mood) }) };
+    if (fresh) tune = writeTune(result.anthem, next.mood, seed);
+    else tune = { ...completeTune(tune, result.anthem, seed), ...(next.mood === written.mood ? {} : { feel: feelFor(next.mood), bpm: tempoFor(next.mood) }) };
     written = next;
     anthem = result.anthem;
     notes = tell;
@@ -241,6 +261,16 @@
     const top = sheet?.getBoundingClientRect().top ?? 0;
     if (sheet && (top < 0 || top > window.innerHeight * 0.6)) sheet.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
     void sing();
+  }
+
+  const write = (saying = '') => compose(cleanSettings(form), false, saying);
+
+  /** Random: settings out of the hat, and an anthem written from them at once. */
+  function random() {
+    const next = randomSettings(cleanSettings(form), themes);
+    form = copyOf(next);
+    includeText = form.include.join(', ');
+    void compose(next, true);
   }
 
   async function reroll(at: At) {
@@ -433,31 +463,71 @@
 <div class="generator">
   <p class="eu-visually-hidden" aria-live="polite">{announce}</p>
   <form
-    class="eu-card controls"
-    aria-labelledby="settings-title"
+    class="controls"
+    aria-label="Settings"
     onsubmit={(e) => {
       e.preventDefault();
       void write();
     }}
   >
-    <h2 id="settings-title" class="eu-visually-hidden">Settings</h2>
+    <div class="eu-row">
+      <button type="submit" class="eu-btn eu-btn--primary" data-click="bounce" aria-disabled={busy ? 'true' : undefined}><Icon icon={faFeather} /> Write lyrics</button>
+      <RandomButton onrandom={random} guard={touched} what="anthem" tip="Random themes, mood, metre and rhyme, and an anthem written from them" />
+    </div>
 
-    <label class="eu-field">
-      <span class="eu-label">Country</span>
-      <input class="eu-input" bind:value={form.country} maxlength="80" autocomplete="off" placeholder="Your nation" />
-    </label>
+    <section class="eu-card" aria-labelledby="nation-title">
+      <h2 class="eu-card-title" id="nation-title"><span class="eu-step">1</span><Icon icon={faFlag} /> Your nation</h2>
+      <label class="eu-field">
+        <span class="eu-label">Country</span>
+        <input class="eu-input" bind:value={form.country} maxlength="80" autocomplete="off" placeholder="Your nation" />
+      </label>
 
-    <fieldset class="group">
-      <legend class="eu-label">Themes</legend>
-      <div class="eu-row">
-        {#each [...themes, ...hidden] as t (t.id)}
-          <label class="eu-pill">
-            <input type="checkbox" checked={form.themes.includes(t.id)} onchange={(e) => toggleTheme(t.id, e.currentTarget.checked)} />
-            <span class="eu-check"><Icon icon={faCheck} /></span>
-            {t.label}
-          </label>
-        {/each}
-      </div>
+      <label class="eu-field">
+        <span class="eu-label">Words to include</span>
+        <input class="eu-input" bind:value={includeText} oninput={() => (form.include = splitWords(includeText))} maxlength="400" autocomplete="off" aria-describedby="include-help" placeholder="harbour, tide, Selunna" />
+        <span class="eu-help" id="include-help">Up to twelve, with commas between. A capital letter marks a place or a name: your capital, a river, a hero.</span>
+      </label>
+
+      {#if said.length > 0}
+        <fieldset class="group">
+          <legend class="eu-label">How do you say it?</legend>
+          <p class="eu-help">These words aren’t in the dictionary, so their beat is a guess. Put it right and the anthem is written round your answer.</p>
+          {#each said as word (word.key)}
+            <div class="say">
+              <p class="said"><strong>{word.text}</strong> <span class="eu-data">{word.spelled}</span> <span class="eu-muted">{stressInWords(word.stress)}{word.own ? ', as you said' : ''}</span></p>
+              <label class="eu-field">
+                <span class="eu-label">Syllables<span class="eu-visually-hidden"> in {word.text}</span></span>
+                <select class="eu-select" value={word.stress.length} onchange={(e) => say(word.text, stressFor(Number(e.currentTarget.value), mainOf(word.stress)))}>
+                  {#each Array.from({ length: MAX_SYLLABLES }, (_, i) => i + 1) as n (n)}<option value={n}>{n}</option>{/each}
+                </select>
+              </label>
+              <label class="eu-field">
+                <span class="eu-label">Stress on<span class="eu-visually-hidden"> in {word.text}</span></span>
+                <select class="eu-select" value={mainOf(word.stress) + 1} onchange={(e) => say(word.text, stressFor(word.stress.length, Number(e.currentTarget.value) - 1))}>
+                  {#each Array.from({ length: word.stress.length }, (_, i) => i + 1) as n (n)}<option value={n}>Syllable {n}</option>{/each}
+                </select>
+              </label>
+            </div>
+          {/each}
+        </fieldset>
+      {/if}
+    </section>
+
+    <section class="eu-card" aria-labelledby="themes-title">
+      <h2 class="eu-card-title" id="themes-title"><span class="eu-step">2</span><Icon icon={faMountainSun} /> What it sings of</h2>
+      <p class="eu-help">Two or three themes are plenty: each verse takes one in turn.</p>
+      <fieldset class="group">
+        <legend class="eu-label">Themes</legend>
+        <div class="eu-row">
+          {#each [...themes, ...hidden] as t (t.id)}
+            <label class="eu-pill">
+              <input type="checkbox" checked={form.themes.includes(t.id)} onchange={(e) => toggleTheme(t.id, e.currentTarget.checked)} />
+              <span class="eu-check"><Icon icon={faCheck} /></span>
+              {t.label}
+            </label>
+          {/each}
+        </div>
+      </fieldset>
       <div class="own-theme">
         <label class="eu-field">
           <span class="eu-label">A theme of your own</span>
@@ -477,73 +547,48 @@
         <button type="button" class="eu-btn" data-click="pop" onclick={addTheme}><Icon icon={faPlus} /> Add</button>
       </div>
       <p class="eu-help" id="own-theme-help">A theme with no lines of its own joins your words to include.</p>
-    </fieldset>
 
-    <div class="grid">
       <label class="eu-field">
         <span class="eu-label">Mood</span>
         <select class="eu-select" bind:value={form.mood}>
           {#each MOOD_IDS as id (id)}<option value={id}>{MOODS[id]}</option>{/each}
         </select>
       </label>
-      <label class="eu-field">
-        <span class="eu-label">Metre</span>
-        <select class="eu-select" bind:value={form.metre}>
-          {#each METRE_IDS as id (id)}<option value={id}>{id === 'free' ? 'Free verse' : `${METRES[id].label} (${id === '8787' ? 'hymn metre' : METRES[id].name})`}</option>{/each}
-        </select>
-      </label>
-      <label class="eu-field">
-        <span class="eu-label">Verses</span>
-        <select class="eu-select" bind:value={form.verses}>
-          {#each Array.from({ length: MAX_VERSES }, (_, i) => i + 1) as n (n)}<option value={n}>{n}</option>{/each}
-        </select>
-      </label>
-      <label class="eu-field">
-        <span class="eu-label">Rhyme</span>
-        <select class="eu-select" bind:value={form.scheme} aria-describedby={noPairs ? 'rhyme-help' : undefined}>
-          {#each SCHEME_IDS as id (id)}<option value={id} disabled={id === 'AABB' && noPairs}>{id}</option>{/each}
-        </select>
-      </label>
-    </div>
-    {#if noPairs}
-      <p class="eu-help" id="rhyme-help">AABB is off for 8.7.8.7: its long lines end on a weak beat and its short lines on a strong one, and those never truly rhyme.</p>
-    {/if}
+    </section>
 
-    <label class="eu-pill chorus-switch">
-      <input type="checkbox" bind:checked={form.chorus} />
-      <span class="eu-check"><Icon icon={faCheck} /></span>
-      A chorus after the first verse
-    </label>
+    <section class="eu-card" aria-labelledby="shape-title">
+      <h2 class="eu-card-title" id="shape-title"><span class="eu-step">3</span><Icon icon={faRulerHorizontal} /> Its shape</h2>
+      <p class="eu-help">The metre is the number of syllables in each line; the rhyme scheme says which lines rhyme.</p>
+      <div class="grid">
+        <label class="eu-field">
+          <span class="eu-label">Metre</span>
+          <select class="eu-select" bind:value={form.metre}>
+            {#each METRE_IDS as id (id)}<option value={id}>{id === 'free' ? 'Free verse' : `${METRES[id].label} (${id === '8787' ? 'hymn metre' : METRES[id].name})`}</option>{/each}
+          </select>
+        </label>
+        <label class="eu-field">
+          <span class="eu-label">Rhyme</span>
+          <select class="eu-select" bind:value={form.scheme} aria-describedby={noPairs ? 'rhyme-help' : undefined}>
+            {#each SCHEME_IDS as id (id)}<option value={id} disabled={id === 'AABB' && noPairs}>{id}</option>{/each}
+          </select>
+        </label>
+        <label class="eu-field">
+          <span class="eu-label">Verses</span>
+          <select class="eu-select" bind:value={form.verses}>
+            {#each Array.from({ length: MAX_VERSES }, (_, i) => i + 1) as n (n)}<option value={n}>{n}</option>{/each}
+          </select>
+        </label>
+      </div>
+      {#if noPairs}
+        <p class="eu-help" id="rhyme-help">AABB is off for 8.7.8.7: its long lines end on a weak beat and its short lines on a strong one, and those never truly rhyme.</p>
+      {/if}
 
-    <label class="eu-field">
-      <span class="eu-label">Words to include</span>
-      <input class="eu-input" bind:value={includeText} oninput={() => (form.include = splitWords(includeText))} maxlength="400" autocomplete="off" aria-describedby="include-help" placeholder="harbour, tide, Selunna" />
-      <span class="eu-help" id="include-help">Up to twelve, with commas between. A capital letter marks a place or a name: your capital, a river, a hero.</span>
-    </label>
-
-    {#if said.length > 0}
-      <fieldset class="group">
-        <legend class="eu-label">How do you say it?</legend>
-        <p class="eu-help">These words aren’t in the dictionary, so their beat is a guess. Put it right and the anthem is written round your answer.</p>
-        {#each said as word (word.key)}
-          <div class="say">
-            <p class="said"><strong>{word.text}</strong> <span class="eu-data">{word.spelled}</span> <span class="eu-muted">{stressInWords(word.stress)}{word.own ? ', as you said' : ''}</span></p>
-            <label class="eu-field">
-              <span class="eu-label">Syllables<span class="eu-visually-hidden"> in {word.text}</span></span>
-              <select class="eu-select" value={word.stress.length} onchange={(e) => say(word.text, stressFor(Number(e.currentTarget.value), mainOf(word.stress)))}>
-                {#each Array.from({ length: MAX_SYLLABLES }, (_, i) => i + 1) as n (n)}<option value={n}>{n}</option>{/each}
-              </select>
-            </label>
-            <label class="eu-field">
-              <span class="eu-label">Stress on<span class="eu-visually-hidden"> in {word.text}</span></span>
-              <select class="eu-select" value={mainOf(word.stress) + 1} onchange={(e) => say(word.text, stressFor(word.stress.length, Number(e.currentTarget.value) - 1))}>
-                {#each Array.from({ length: word.stress.length }, (_, i) => i + 1) as n (n)}<option value={n}>Syllable {n}</option>{/each}
-              </select>
-            </label>
-          </div>
-        {/each}
-      </fieldset>
-    {/if}
+      <label class="eu-pill chorus-switch">
+        <input type="checkbox" bind:checked={form.chorus} />
+        <span class="eu-check"><Icon icon={faCheck} /></span>
+        A chorus after the first verse
+      </label>
+    </section>
 
     <div class="eu-row">
       <button type="submit" class="eu-btn eu-btn--primary" data-click="bounce" aria-disabled={busy ? 'true' : undefined}><Icon icon={faFeather} /> Write lyrics</button>
@@ -552,115 +597,121 @@
   </form>
 
   <div class="results">
-  <section class="eu-card result" aria-labelledby="anthem-kicker" bind:this={sheet}>
-    <div class="top">
-      <h2 id="anthem-kicker" class="eu-kicker">Your anthem</h2>
-      <span class="eu-muted">Original words, made in your browser</span>
-    </div>
+    <section class="eu-card result" aria-labelledby="anthem-heading" bind:this={sheet}>
+      <h2 class="eu-card-title" id="anthem-heading"><Icon icon={faScroll} /> Your anthem</h2>
+      <p class="eu-help top">Original words, put together in your browser. Every line is checked against its metre and its rhyme.</p>
 
-    <article class="sheet" class:singing aria-labelledby="anthem-title">
-      <header class="sheet-head">
-        {#if editing}
-          <label class="eu-field">
-            <span class="eu-label">Title</span>
-            <input
-              class="eu-input"
-              value={anthem.title}
-              maxlength={MAX_TITLE_LENGTH}
-              autocomplete="off"
-              aria-describedby="title-help"
-              onchange={(e) => {
-                anthem = typeTitle(anthem, e.currentTarget.value);
-                touched = true;
-              }}
-            />
-            <span class="eu-help" id="title-help">Leave it empty and the next Write lyrics gives it a title again.</span>
-          </label>
-          <h3 id="anthem-title" class="eu-visually-hidden">{anthem.title}</h3>
-        {:else}
-          <h3 id="anthem-title" class="title">{anthem.title}</h3>
-        {/if}
-        <p class="eu-muted sub">{whose} · {metreShown} · {scheme}</p>
-      </header>
-
-      {#each anthem.stanzas as stanza, si (si)}
-        <section class="stanza" class:chorus={stanza.type === 'chorus'}>
-          <h4 class="eu-kicker">{heading(si)}{ownMetre(si) ? ` · ${ownMetre(si)}` : ''}</h4>
+      <article class="sheet" class:singing aria-labelledby="anthem-title">
+        <header class="sheet-head">
           {#if editing}
-            <ol class="rows">
-              {#each stanza.lines as line, li (li)}
-                <LineRow id="line-{si}-{li}" {line} where={where(si, li)} check={checks?.[si]?.[li] ?? null} ontype={(text) => type({ stanza: si, line: li }, text)} onlock={(locked) => lock({ stanza: si, line: li }, locked)} onreroll={() => reroll({ stanza: si, line: li })} />
-              {/each}
-            </ol>
+            <label class="eu-field">
+              <span class="eu-label">Title</span>
+              <input
+                class="eu-input"
+                value={anthem.title}
+                maxlength={MAX_TITLE_LENGTH}
+                autocomplete="off"
+                aria-describedby="title-help"
+                onchange={(e) => {
+                  anthem = typeTitle(anthem, e.currentTarget.value);
+                  touched = true;
+                }}
+              />
+              <span class="eu-help" id="title-help">Leave it empty and the next Write lyrics gives it a title again.</span>
+            </label>
+            <h3 id="anthem-title" class="eu-visually-hidden">{anthem.title}</h3>
           {:else}
-            <p class="lines">
-              {#each stanza.lines as line, li (li)}<span class="line" class:sounding={sounding?.stanza === si && sounding.line === li} style:--at="{times[si]?.[li] ?? 0}ms">{line.text}</span>{/each}
-            </p>
+            <h3 id="anthem-title" class="title">{anthem.title}</h3>
           {/if}
-        </section>
-      {/each}
-      <p class="printed-by">Written with {siteName}, {siteHost}</p>
-    </article>
+          <p class="eu-muted sub">{whose} · {metreShown} · {scheme}</p>
+        </header>
 
-    {#if notes.length > 0 || mottoAt}
-      <ul class="notes">
-        {#each notes as note (note)}
-          <li><Icon icon={faTriangleExclamation} /> <span>{note}</span></li>
+        {#each anthem.stanzas as stanza, si (si)}
+          <section class="stanza" class:chorus={stanza.type === 'chorus'}>
+            <h4 class="eu-kicker">{heading(si)}{ownMetre(si) ? ` · ${ownMetre(si)}` : ''}</h4>
+            {#if editing}
+              <ol class="rows">
+                {#each stanza.lines as line, li (li)}
+                  <LineRow id="line-{si}-{li}" {line} where={where(si, li)} check={checks?.[si]?.[li] ?? null} ontype={(text) => type({ stanza: si, line: li }, text)} onlock={(locked) => lock({ stanza: si, line: li }, locked)} onreroll={() => reroll({ stanza: si, line: li })} />
+                {/each}
+              </ol>
+            {:else}
+              <p class="lines">
+                {#each stanza.lines as line, li (li)}<span class="line" class:sounding={sounding?.stanza === si && sounding.line === li} style:--at="{times[si]?.[li] ?? 0}ms">{line.text}</span>{/each}
+              </p>
+            {/if}
+          </section>
         {/each}
-        {#if mottoAt}
-          <li class="motto">
-            <span>Your motto, “{motto}”, fits line {mottoAt.line + 1} of {stanzaName(anthem, mottoAt.stanza)}.</span>
-            <button type="button" class="eu-btn" data-click="pop" onclick={useMotto}>Sing the motto</button>
-          </li>
-        {/if}
-      </ul>
-    {/if}
+        <p class="printed-by">Written with {siteName}, {siteHost}</p>
+      </article>
 
-    <div class="eu-row actions">
-      <button type="button" class="eu-btn eu-btn--primary" data-click="bounce" onclick={() => copied(lyricsSheet(anthem, written), 'Lyrics copied. Warm up your voice.')}><Icon icon={faCopy} /> Copy lyrics</button>
-      <button type="button" class="eu-btn" aria-pressed={editing} data-click="pop" onclick={edit}><Icon icon={faPen} /> Edit lines</button>
-      <button type="button" class="eu-btn" data-click="bounce" onclick={() => copied(wikitext(anthem, written), 'Wikitext copied: paste it into your nation’s page.')}><Icon icon={faCopy} /> Copy wikitext</button>
-      <button type="button" class="eu-btn" data-click="bounce" onclick={print}><Icon icon={faPrint} /> Print</button>
-    </div>
+      {#if notes.length > 0 || mottoAt}
+        <ul class="notes">
+          {#each notes as note (note)}
+            <li><Icon icon={faTriangleExclamation} /> <span>{note}</span></li>
+          {/each}
+          {#if mottoAt}
+            <li class="motto">
+              <span>Your motto, “{motto}”, fits line {mottoAt.line + 1} of {stanzaName(anthem, mottoAt.stanza)}.</span>
+              <button type="button" class="eu-btn" data-click="pop" onclick={useMotto}>Sing the motto</button>
+            </li>
+          {/if}
+        </ul>
+      {/if}
 
-    <div class="pictures actions">
-      <label class="eu-field">
-        <span class="eu-label">Lyric sheet picture</span>
-        <select class="eu-select" bind:value={sizeId}>
-          {#each SHEET_SIZES as size (size.id)}<option value={size.id}>{size.label}, {size.width} × {size.height}</option>{/each}
-        </select>
-      </label>
-      <div class="eu-row">
-        <button type="button" class="eu-btn" data-click="bounce" onclick={() => savePicture('svg')}><Icon icon={faDownload} /> SVG</button>
-        <button type="button" class="eu-btn" data-click="bounce" onclick={() => savePicture('png')}><Icon icon={faDownload} /> PNG</button>
-        <button type="button" class="eu-btn" data-click="bounce" onclick={() => savePicture('webp')}><Icon icon={faDownload} /> WebP</button>
+      <div class="eu-row actions">
+        <button type="button" class="eu-btn" aria-pressed={editing} data-click="pop" onclick={edit}><Line icon={lineEdit} /> Edit lines</button>
+        <button type="button" class="eu-btn" data-click="bounce" onclick={() => copied(lyricsSheet(anthem, written), 'Lyrics copied. Warm up your voice.')}><Line icon={lineClipboard} /> Copy lyrics</button>
+        <button type="button" class="eu-btn" data-click="bounce" onclick={print}><Icon icon={faPrint} /> Print</button>
       </div>
-    </div>
 
-    <div class="actions share">
+      <!-- The lyric sheet as a picture, to keep: its downloads sit with it. -->
+      <div class="pictures actions">
+        <label class="eu-field">
+          <span class="eu-label">The lyric sheet as a picture</span>
+          <select class="eu-select" bind:value={sizeId}>
+            {#each SHEET_SIZES as size (size.id)}<option value={size.id}>{size.label}, {size.width} × {size.height}</option>{/each}
+          </select>
+        </label>
+        <div class="eu-row">
+          <span class="eu-help">Download as</span>
+          <button type="button" class="eu-btn" data-click="bounce" onclick={() => savePicture('svg')}><Line icon={lineDownloadOutline} /> SVG</button>
+          <button type="button" class="eu-btn" data-click="bounce" onclick={() => savePicture('png')}><Line icon={lineDownloadOutline} /> PNG</button>
+          <button type="button" class="eu-btn" data-click="bounce" onclick={() => savePicture('webp')}><Line icon={lineDownloadOutline} /> WebP</button>
+        </div>
+      </div>
+    </section>
+
+    <TuneCard {anthem} settings={written} {tune} {lex} counted={lexLoaded} onwords={() => void loadLexicon()} onchange={changeTune} onnew={newTune} {measure} {palette} madeWith={`${siteName}, ${siteHost}`} />
+
+    <!-- Two cards, as in Governmint: "Save & share" keeps the anthem or passes it on; "Export"
+         hands it over as text, in the formats other places take. -->
+    <section class="eu-card aside" aria-labelledby="share-title">
+      <h2 class="eu-card-title" id="share-title"><Icon icon={faShareNodes} /> Save &amp; share</h2>
       <ShareButtons
         url={link}
         title={`“${anthem.title}”${written.country === '' ? '' : `, the anthem of ${written.country}`}`}
         text={`${summary(anthem, written)} Made with ${siteName}.`}
         description={() => description}
+        markdown={() => anthemMarkdown(anthem, written, link, siteName)}
         picture={() => {
           const { size, svg } = sheetPicture('preview');
           return svgToPicture(svg, { width: size.width, height: size.height });
         }}
         heading={written.country === '' ? 'Share your anthem' : `Share the anthem of ${written.country}`}
-        said={{ link: 'Link copied: every word is in it.', description: 'Description copied.', picture: 'Lyric sheet copied.' }}
-      />
-    </div>
+        said={{ link: 'Link copied: every word and every note is in it.', description: 'Description copied.', picture: 'Lyric sheet copied.' }}
+      >
+        <ProfileButtons profile={saved} onload={loaded} onerror={(errors) => toast(errors[0]?.message ?? 'That file isn’t a nation profile. Pick one that ends in .eurth.json.')} />
+      </ShareButtons>
+      <p class="eu-help">
+        The link holds every word and every note, so it brings this anthem back exactly. The profile file carries your nation from one Eurth tool to the next: load it to fill in the country, its capital and its cities{saved ? '' : '; name your country to save one'}. Nothing is kept in this browser.
+      </p>
+    </section>
 
-    <div class="eu-row actions">
-      <ProfileButtons profile={saved} onload={loaded} onerror={(errors) => toast(errors[0]?.message ?? 'That file isn’t a nation profile. Pick one that ends in .eurth.json.')} />
-    </div>
-    <p class="eu-help actions">
-      The link holds every word. The profile file carries your nation from one Eurth tool to the next: load it to fill in the country, its capital and its cities{saved ? '' : '; name your country to save one'}. Nothing is kept in this browser.
-    </p>
-  </section>
-
-  <TuneCard {anthem} settings={written} {tune} {lex} counted={lexLoaded} onwords={() => void loadLexicon()} onchange={changeTune} onnew={newTune} {measure} {palette} madeWith={`${siteName}, ${siteHost}`} />
+    <section class="eu-card aside" aria-labelledby="export-title">
+      <h2 class="eu-card-title" id="export-title"><Icon icon={faFileExport} /> Export</h2>
+      <ExportPanel name={fileName} {formats} />
+    </section>
   </div>
 </div>
 
@@ -673,6 +724,13 @@
   }
 
   .controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .controls .eu-card {
     gap: var(--space-4);
   }
 
@@ -728,14 +786,6 @@
   }
 
   .top {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    align-items: baseline;
-    justify-content: space-between;
-  }
-
-  .top h2 {
     margin: 0;
   }
 
@@ -848,11 +898,6 @@
     color: var(--ink);
   }
 
-  .share {
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--line);
-  }
-
   @media (max-width: 900px) {
     .generator {
       grid-template-columns: minmax(0, 1fr);
@@ -868,7 +913,7 @@
 
   /* On a phone the cards give their room to the words. */
   @media (max-width: 480px) {
-    .controls,
+    .controls .eu-card,
     .result {
       padding: var(--space-4);
     }
@@ -883,7 +928,9 @@
     .controls,
     .top,
     .notes,
-    .actions {
+    .actions,
+    .aside,
+    .result > h2 {
       display: none;
     }
 

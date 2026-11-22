@@ -21,7 +21,7 @@ export const site = defineSite({
   repo: 'https://github.com/eurth-org/eurth-anthem',
   // The tune can be played: the footer offers the sound switch.
   sound: true,
-  ogAlt: 'Anthem, by Eurth, at anthem.eurth.org: the Eurth yurt beside the first verse of a national anthem on a lyric sheet.',
+  ogAlt: 'Anthem, by Eurth, at anthem.eurth.org: its mark, a music note carrying the Eurth yurt, beside the first verse and chorus of a national anthem on a lyric sheet.',
   llms: `## How it writes
 
 Anthem writes with a grammar, a seeded random number generator and phrase banks written for it. No language model or writing service is involved, and no real anthem, hymn or song is quoted or adapted. Every line is checked against its hymn metre (syllables and stress) and its rhyme scheme with the CMU Pronouncing Dictionary, which is bundled with the site.

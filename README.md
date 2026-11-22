@@ -11,10 +11,10 @@ What's planned, what each release added and exactly where work stands is in the 
 1. Name your country, pick its themes and a mood.
 2. Choose a metre (8.7.8.7, 8.6.8.6, 7.7.7.7 or free verse), a rhyme scheme, the number of verses and whether there is a chorus.
 3. Add words to include: your capital, a river, a hero. A capital letter marks a place or a name. For a made-up word, "How do you say it?" lets you set its syllables and stress.
-4. Press **Write lyrics**. Press it again for another anthem.
+4. Press **Write lyrics**. Press it again for another anthem. **Random** rolls the themes, mood, metre and rhyme and writes at once; it asks first if you have made something.
 5. **Edit lines** to write a line again, lock it, or type over it. The syllable count beside each line says whether it still fits the metre and the rhyme.
 6. **The tune**: press Play to hear the melody written for your words (sound is off until you do), change its key and tempo, or ask for a new tune. **Sing along** opens the karaoke window, where each syllable lights up as its note sounds. Nothing listens: there is no microphone.
-7. Take it with you: copy the lyrics, the wikitext or the link (the link holds every word and every note), download the lyric sheet as SVG, PNG or WebP, print it on one sheet, print or download the sheet music, download the tune as a MIDI file, or save your nation's profile file to carry it to the next Eurth tool.
+7. Take it with you. **Save & share**: copy the link (it holds every word and every note), the picture, the description or the Markdown, or save your nation's profile file to carry it to the next Eurth tool. **Export**: the anthem as Markdown, wikitext or plain text, to copy or download. Beside the anthem and the tune: the lyric sheet as SVG, PNG or WebP, a print of either on one sheet, the sheet music as a picture, and the tune as a MIDI file.
 
 Nothing is stored in the browser. Loading a profile file fills in the country, its capital and its largest cities.
 
@@ -60,7 +60,8 @@ Where things are:
 - `eurth.config.mjs`: the tool's name, address, title and pages. Build time only.
 - `src/anthem/`: the engine, plain TypeScript with no page in it: scanning, metre, rhyme, the bank and its compiler, the generator, editing, the link, the profile section, the words out, the lyric sheet, the examples.
 - `src/anthem/bank/`: the phrase banks, one file per batch. `content/review/` has a page per batch to read.
-- `src/content/`: the guide and the glossary, as data.
+- `src/content/`: the guide and the glossary, as data, and `pictures.ts`, which draws the pictures on the written pages when the site is built.
+- `src/assets/mark.svg`: Anthem's mark, a note that carries the Eurth yurt. `npm run images` makes the icons and the sharing image from it.
 - `src/anthem/tune.ts`, `syllables.ts`, `score.ts`, `midi.ts`, `glyphs.ts`: the tune, the words cut into sung syllables, the sheet music's layout, the MIDI file, and the music glyphs.
 - `src/ui/`: the generator itself (`Generator.svelte`, `LineRow.svelte`), the tune (`TuneCard.svelte`, `Karaoke.svelte`, `ScoreView.svelte`, `sound.ts`, `playback.svelte.ts`) and what the page works out that isn't drawing (`page.ts`).
 - `src/pages/`: the generator, the examples, the guide, the glossary and the 404 page.

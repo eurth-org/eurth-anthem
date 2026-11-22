@@ -3,9 +3,10 @@
 // they are sung in, what a profile file brings, and where a motto could go. Kept apart from the
 // component so that tests can hold it to account.
 
-import { decodeState } from '@eurth/style';
+import { decodeState, markdownText } from '@eurth/style';
 import type { Bank } from '../anthem/bank/types.ts';
 import { MOOD_IDS } from '../anthem/bank/types.ts';
+import { stanzaMetre } from '../anthem/describe.ts';
 import { checkAnthem, setLock, typeLine, type At } from '../anthem/edit.ts';
 import { MAX_VERSES, cleanSettings, type Anthem, type Note, type Result, type Settings } from '../anthem/generate.ts';
 import { EMPTY_LEXICON, type Lexicon } from '../anthem/lexicon.ts';
@@ -293,4 +294,71 @@ export function mottoPlace(anthem: Anthem, motto: string, lex: Lexicon, settings
 /** The anthem with the motto as one of its lines, kept through every rewrite. */
 export function singMotto(anthem: Anthem, at: At, motto: string): Anthem {
   return setLock(typeLine(anthem, at, motto), at, true);
+}
+
+// ---------------------------------------------------------------------------------------- random
+
+/** Made-up nations for Random to name when the person hasn't named one, each with how it is said. */
+const NATIONS: readonly (readonly [string, string])[] = [
+  ['Teland', '10'],
+  ['Skarholt', '10'],
+  ['Ilvenna', '010'],
+  ['Korrin', '10'],
+  ['Norrendale', '102'],
+  ['Hallowmere', '102'],
+  ['Maravel', '102'],
+  ['Valdor', '01'],
+  ['Sundermere', '102'],
+  ['Avenmoor', '102'],
+];
+
+/**
+ * Settings out of the hat: two or three themes, a mood, a metre, a rhyme scheme it can keep, one
+ * to three verses and, more often than not, a chorus. The nation stays the person's own, with its
+ * words to include and how they are said; only a nameless anthem is given a name.
+ */
+export function randomSettings(current: Settings, themes: readonly Theme[], rand: () => number = Math.random): Settings {
+  const pick = <T,>(list: readonly T[]): T => list[Math.floor(rand() * list.length)]!;
+  const pool = [...themes];
+  const chosen: string[] = [];
+  for (let n = 2 + Math.floor(rand() * 2); n > 0 && pool.length > 0; n -= 1) chosen.push(pool.splice(Math.floor(rand() * pool.length), 1)[0]!.id);
+  const metre = pick(METRE_IDS);
+  const scheme = pick(SCHEME_IDS.filter((id) => schemeFor(metre, id) === id));
+  const named = current.country.trim() !== '';
+  const nation = named ? null : pick(NATIONS);
+  return cleanSettings({
+    ...current,
+    country: nation ? nation[0] : current.country,
+    own: nation ? { ...current.own, [nation[0].toLowerCase()]: nation[1] } : current.own,
+    themes: chosen,
+    mood: pick(MOOD_IDS),
+    metre,
+    scheme,
+    verses: 1 + Math.floor(rand() * 3),
+    chorus: rand() < 0.7,
+  });
+}
+
+// -------------------------------------------------------------------------------------- markdown
+
+/**
+ * The anthem as Markdown, for the forum or a wiki that takes it: the title, whose it is and its
+ * shape, each stanza under its name with a line break after every line, and the link that brings
+ * it back. Everything a person typed is escaped, so it can't turn into markup.
+ */
+export function anthemMarkdown(anthem: Anthem, rawSettings: Settings, link: string, siteName: string): string {
+  const settings = cleanSettings(rawSettings);
+  const whose = settings.country === '' ? 'A national anthem' : `National anthem of ${markdownText(settings.country)}`;
+  const metre = settings.metre === 'free' ? 'free verse' : METRES[settings.metre].label;
+  const out = [`## ${markdownText(anthem.title)}`, '', `*${whose}, in ${metre}, rhymed ${schemeFor(settings.metre, settings.scheme)}*`];
+  let verse = 0;
+  for (const stanza of anthem.stanzas) {
+    if (stanza.type === 'verse') verse += 1;
+    const own = stanza.type === 'chorus' && settings.metre !== 'free' && stanzaMetre(stanza) !== METRES[settings.metre].label ? ` (${stanzaMetre(stanza)})` : '';
+    out.push('', `**${stanza.type === 'chorus' ? `Chorus${own}` : `Verse ${verse}`}**  `);
+    // Two spaces at a line's end keep the line break; the last line of a stanza needs none.
+    stanza.lines.forEach((line, i) => out.push(`${markdownText(line.text)}${i + 1 < stanza.lines.length ? '  ' : ''}`));
+  }
+  out.push('', `[Open this anthem in ${siteName}](${link})`);
+  return out.join('\n');
 }

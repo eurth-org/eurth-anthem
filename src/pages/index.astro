@@ -2,11 +2,14 @@
 // The generator, and under it what search engines and newcomers both want: what it is, how to
 // use it, and answers to the usual questions (also given to search engines as structured data).
 import { readFileSync } from 'node:fs';
+import { faBookOpen, faMusic, faSpellCheck } from '@fortawesome/free-solid-svg-icons';
 import { faqPage, webApplication } from '@eurth/style/build';
 import Page from '@eurth/style/components/Page.astro';
+import ThanksItem from '@eurth/style/components/ThanksItem.astro';
 import { site } from '../../eurth.config.mjs';
 import type { Bank } from '../anthem/bank/types.ts';
 import { EXAMPLES } from '../anthem/examples.ts';
+import mark from '../assets/mark.svg?raw';
 import Generator from '../ui/Generator.svelte';
 import { chipThemes } from '../ui/page.ts';
 
@@ -57,6 +60,8 @@ const featureList = [
 ---
 
 <Page site={site} jsonld={[webApplication(site, { featureList, screenshot: `${site.url}/og.png` }), faqPage(faq)]}>
+  <!-- Anthem's own mark in front of its name: a note that carries the Eurth yurt. -->
+  <Fragment slot="mark" set:html={mark} />
   <div class="eu-stack">
     <header class="eu-stack intro screen-only">
       <p class="eu-kicker">Anthem, by Eurth</p>
@@ -91,9 +96,10 @@ const featureList = [
     </section>
   </div>
 
-  <Fragment slot="inspirations">
-    Anthem takes after the metrical index at the back of a hymn book. It counts syllables and finds rhymes with the <a href="/glossary/#dictionary">CMU Pronouncing Dictionary</a>, and its sheet music borrows its clef and note heads from the <a href="/glossary/#music-font">Bravura</a> font.
-  </Fragment>
+  <!-- Anthem's own lines of the footer's "With thanks": what inspired it, whose work it stands on. -->
+  <ThanksItem slot="thanks" icon={faBookOpen}>Anthem takes after the metrical index at the back of a hymn book, where any words may borrow any tune of their metre.</ThanksItem>
+  <ThanksItem slot="thanks" icon={faSpellCheck}>It counts syllables and finds rhymes with the <a href="/glossary/#dictionary">CMU Pronouncing Dictionary</a>, made by the Speech Group at Carnegie Mellon University.</ThanksItem>
+  <ThanksItem slot="thanks" icon={faMusic}>Its sheet music borrows its clef and note heads from <a href="/glossary/#music-font">Bravura</a>, the music font by Steinberg.</ThanksItem>
 </Page>
 
 <style>

@@ -276,10 +276,22 @@ function marksSvg(marks: readonly Mark[], ink: string, muted: string, dx: number
 }
 
 /** The sheet music as one picture: a title, then every part, then a line saying where it was made. */
-export function scoreSvg(score: Score, palette: Palette, footer = ''): string {
-  const margin = 56;
+export function scoreSvg(score: Score, palette: Palette, footer = '', bare = false): string {
+  const margin = bare ? 24 : 56;
   const width = score.width + margin * 2;
   const out: string[] = [];
+  // Bare, for a picture in a guide: the systems alone, without a title or the parts' names.
+  if (bare) {
+    let at = margin;
+    for (const part of score.parts) {
+      for (const system of part.systems) {
+        out.push(...marksSvg(system.marks, xml(palette.ink), xml(palette.muted), margin, at));
+        at += system.height;
+      }
+    }
+    const tall = Math.ceil(at + margin);
+    return [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${tall}" width="${width}" height="${tall}">`, `<rect width="${width}" height="${tall}" fill="${xml(palette.paper)}"/>`, ...out, '</svg>'].join('\n') + '\n';
+  }
   let y = margin + 30;
   out.push(`<text x="${margin}" y="${y}" font-family="${FONT}" font-size="30" font-weight="700" fill="${xml(palette.ink)}">${xml(score.title)}</text>`);
   y += 26;

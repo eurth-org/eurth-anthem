@@ -6,18 +6,12 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 ## Where to pick up
 
-**22 November 2026.** The engine, the words, the site and now the music are built: a tune written by rule for the words, played in the browser, a karaoke window, sheet music that prints, and a MIDI file. `npm run check`, `npm run build`, `npm test` (241 tests, about 5,000 anthems), `npm run axe` and `npm run smoke` pass. Nothing is deployed: the door is closed until 21 December.
+**22 November 2026.** The engine, the words, the site and the music are built, and the site follows the handbook of @eurth/style 1.11.0. `npm run check`, `npm run build`, `npm test` (250 tests, about 5,000 anthems), `npm run axe` and `npm run smoke` pass. Nothing is deployed: the door is closed until 21 December.
 
 What is left before the door, in order:
 
 1. **Stijn's review of the phrase banks.** All eleven batches are drafted, 1,953 lines, in `src/anthem/bank/`, each with its page in `content/review/`. **None is marked reviewed.** Apply his notes on a batch as they come, and set `reviewed: true` in its file only when he says so. This is the one thing that blocks the launch: a build for the door ships reviewed batches only, and `tools/build-bank.ts` stops the build if those can't write a whole anthem. The launch workflow would fail on the evening of 20 December rather than ship an unreviewed line. Try it with `ANTHEM_BANK=reviewed npm run generate`.
-2. **The handbook moved on: @eurth/style went from 1.3.0 to 1.10.0 on 16 November**, and the site was built against 1.3.0. The shell (blue bars, footer, colours) came by itself with the nightly update. What Anthem still owes the newer handbook, none of it done yet:
-   - **A mark of its own** with the yurt in it, for the header (`Page`'s `mark` slot), the favicon, the home-screen icons and the sharing image.
-   - **Sections as cards**: the form is one long card. Split it into cards with `eu-card-title` headings and icons (the nation, the themes, the shape, your words), as the tune card already is.
-   - **"Save & share" and "Export" cards**: Copy Markdown in the share row, `ExportPanel.svelte` with Markdown first and wikitext beside it, and the picture's downloads in a row that begins "Download as".
-   - **Random** in the toolbar (`RandomButton.svelte`, with `guard`).
-   - **Written pages from the shared parts**, with pictures: `PageHead.astro`, `Toc.astro`, `Figure.astro`, `Note.astro` and `eu-next` on the guide; `eu-terms` on the glossary; `eu-gallery` with `eu-tile` on the examples, each with a picture (the lyric sheet and the sheet music can both be drawn at build time).
-   - **line-md icons** where something happens, and `ThanksItem.astro` lines in the footer's `thanks` slot in place of the one `inspirations` sentence.
+2. **A look at the restyle.** The site was brought up to the handbook of @eurth/style 1.11.0 on 22 November (Phase 4 below), and its "Adopted" checks pass. Two things in it are a matter of taste and are Stijn's to judge: the mark (a music note whose head carries the yurt, `src/assets/mark.svg`), and the pictures on the written pages.
 3. **Stijn's read of the guide and the glossary** (`content/guide.md`, `content/glossary.md`, or the pages themselves with `npm run preview`), **and a listen to the tunes.** Nobody has heard them yet: they were written and checked by rule and on paper, not by ear. Try several metres and moods and say what sounds wrong.
 4. **After the reviews:** freeze the examples again (`npm run examples -- --all`, then look at each: `-- --find <id> 3` shows other seeds), make the images again (`npm run images`), and raise the re-roll floor in `tests/generate.test.ts` to 0.9 by giving a third word to the rhyme sounds that still have two.
 5. **Try it by hand** on a phone and with a screen reader: Edit lines, the print sheet, the pictures in each size, a profile file loaded and saved, Play and Sing along (on an iPhone too, where sound needs a tap and the silent switch off), the printed sheet music. (Tried by script in real Chrome on 16 and 22 November: every picture size and format, both print sheets, the link bringing words and tune back, Calderwyn's profile loaded and saved, Play, the karaoke following the notes, key, tempo and the MIDI file.)
@@ -126,6 +120,15 @@ Plain TypeScript in `src/anthem/`, data in `src/anthem/bank/` and `data/`, tests
 26. **Play** (`sound.ts`, `playback.svelte.ts`, `TuneCard.svelte`): Play and Stop, key, tempo, New tune; the line being sung is underlined on the sheet. **Done.**
 27. **Sing along** (`Karaoke.svelte`): the words large, a stanza at a time, each syllable lit and then underlined; a bar counted in; pause, from the top, tempo; Escape closes and stops. **Done.**
 28. **Sheet music** (`score.ts`, `glyphs.ts`, `ScoreView.svelte`): shown in the tune card, printed by itself on A4 or Letter, downloaded as SVG or PNG. **Done.**
+
+### Phase 4: the newer handbook (@eurth/style 1.3.0 to 1.11.0, done on 22 November)
+
+29. **A mark of its own** (`src/assets/mark.svg`): a music note whose head carries the Eurth yurt, with a gold flag. It stands in the header on every page, and is the favicon, the home-screen icon and the mark on the sharing image (`npm run images`). **Done.**
+30. **Sections as cards.** The form is three numbered cards under `eu-card-title` headings (Your nation, What it sings of, Its shape), with Write lyrics and Random above them; the results are a card each: Your anthem, The tune, Save & share, Export. **Done.**
+31. **Random** (`RandomButton`, `randomSettings` in `src/ui/page.ts`): two or three themes, a mood, a metre, a rhyme scheme it can keep, one to three verses and usually a chorus, and an anthem and a tune written from them at once. The nation and its words to include stay; a nameless anthem is given a name. It asks before it replaces work, once. **Done.**
+32. **Save & share, and Export.** The share row gains Copy Markdown and holds the profile's Load and Save. The Export card has Markdown (first), wikitext and plain text, each to copy or download; Copy wikitext left the anthem's own row. The lyric sheet's picture downloads sit with it, after "Download as". **Done.**
+33. **Written pages from the shared parts, with pictures** (`src/content/pictures.ts`, `src/anthem/diagram.ts`): `PageHead` on all three; the guide in `eu-article` with `Toc`, its example verses as beat diagrams in `Figure`, the line that goes wrong and its repair side by side, a `Note`, and `eu-next` with a verse as sheet music; the glossary as `eu-terms` cards, ten of them with a picture (feet and metres on their beats, a lyric sheet, lines of sheet music); the examples as an `eu-gallery` of tiles, each with its first verse as a lyric sheet. Every picture is drawn at build time by Anthem's own code. **Done.**
+34. **The footer's thanks and animated icons.** Three `ThanksItem` lines (the hymn book's metrical index, the CMU dictionary, Bravura) in place of the one sentence; line-md icons on downloads, Edit lines, Copy lyrics and the way back to the generator. **Done.**
 
 ### After launch
 

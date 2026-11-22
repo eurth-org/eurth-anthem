@@ -8,12 +8,14 @@ import { DEFAULT_SETTINGS, generate, type Settings } from '../src/anthem/generat
 import { THEMES } from '../src/anthem/themes.ts';
 import {
   addOwnTheme,
+  anthemMarkdown,
   chipThemes,
   fromParam,
   fromProfile,
   mainOf,
   mottoPlace,
   noteInWords,
+  randomSettings,
   resultNotes,
   sayIt,
   singMotto,
@@ -26,7 +28,7 @@ import {
   wordsToSay,
 } from '../src/ui/page.ts';
 import { buildBank } from '../tools/build-bank.ts';
-import { lexicon } from './helpers.ts';
+import { lexicon, seeded } from './helpers.ts';
 
 const lex = lexicon();
 const { bank } = compileBank(BATCHES, lex);
@@ -228,5 +230,59 @@ describe('the bank the site ships', () => {
       expect(unreviewed.length).toBeGreaterThan(0);
       expect(stopped).toMatch(/reviewed/);
     }
+  });
+});
+
+describe('random', () => {
+  const themes = chipThemes(bank);
+  it('rolls settings the generator can write from, and keeps the person’s nation', () => {
+    const rand = seeded(7);
+    for (let i = 0; i < 200; i += 1) {
+      const rolled = randomSettings({ ...DEFAULT_SETTINGS, country: 'Calderwyn', include: ['Haldermouth'], own: { calderwyn: '102' } }, themes, rand);
+      expect(rolled.country).toBe('Calderwyn');
+      expect(rolled.include).toEqual(['Haldermouth']);
+      expect(rolled.own).toEqual({ calderwyn: '102' });
+      expect(rolled.themes.length).toBeGreaterThanOrEqual(2);
+      expect(rolled.themes.length).toBeLessThanOrEqual(3);
+      expect(new Set(rolled.themes).size).toBe(rolled.themes.length);
+      expect(rolled.themes).not.toContain('emu');
+      expect(rolled.verses).toBeGreaterThanOrEqual(1);
+      expect(rolled.verses).toBeLessThanOrEqual(3);
+      // Never a scheme the metre can't keep.
+      expect(rolled.metre === '8787' && rolled.scheme === 'AABB').toBe(false);
+      const result = generate(bank, rolled, i, { lexicon: lex });
+      expect(result.notes.filter((n) => n.kind === 'short' || n.kind === 'scheme')).toEqual([]);
+    }
+  });
+
+  it('names a nameless anthem, with the way the name is said', () => {
+    const rolled = randomSettings(DEFAULT_SETTINGS, themes, seeded(3));
+    expect(rolled.country).not.toBe('');
+    expect(rolled.own[rolled.country.toLowerCase()]).toMatch(/^[012]+$/);
+    const result = generate(bank, rolled, 1, { lexicon: lex });
+    expect(result.notes.filter((n) => n.kind === 'name')).toEqual([]);
+  });
+});
+
+describe('the anthem as Markdown', () => {
+  it('has the title, the stanzas with their line breaks, and the link at the end', () => {
+    const text = anthemMarkdown(teland.anthem, teland.settings, 'https://anthem.eurth.org/?d=1.abc', 'Anthem');
+    const lines = text.split('\n');
+    expect(lines[0]).toBe('## Hand in Hand');
+    expect(lines[2]).toBe('*National anthem of Teland, in 8.7.8.7, rhymed ABAB*');
+    expect(lines[4]).toBe('**Verse 1**  ');
+    expect(lines[5]).toBe('Home of patient sons and daughters,  ');
+    expect(lines[8]).toBe('Stand together, bold and strong\\.');
+    expect(text).toContain('**Chorus**  ');
+    expect(lines[lines.length - 1]).toBe('[Open this anthem in Anthem](https://anthem.eurth.org/?d=1.abc)');
+  });
+
+  it('never lets a title or a typed line become markup', () => {
+    const nasty = { ...teland.anthem, title: '# <b>Hi</b> [x](http://evil)', stanzas: teland.anthem.stanzas.map((st, i) => (i === 0 ? { ...st, lines: st.lines.map((l, li) => (li === 0 ? { ...l, text: '*bold* _it_ `code` <script>' } : l)) } : st)) };
+    const text = anthemMarkdown(nasty, { ...teland.settings, country: '**Tel**and' }, 'https://anthem.eurth.org/', 'Anthem');
+    expect(text).not.toMatch(/(^|[^\\])<script>/);
+    expect(text).not.toMatch(/(^|[^\\])\*bold\*/);
+    expect(text).not.toMatch(/(^|[^\\])\[x\]/);
+    expect(text.split('\n')[0]!.startsWith('## \\#')).toBe(true);
   });
 });

@@ -1,19 +1,38 @@
 ---
-// The guide: how to write a national anthem, with sources and the day it was last brought up
-// to date. The words live in src/content/guide.ts, where tests hold the example verses to
-// their metre; this page only lays them out. Search engines get the breadcrumb, the article's
-// date and the questions as structured data.
+// The guide: how to write a national anthem, with pictures of what it explains, sources and the
+// day it was last brought up to date. The words live in src/content/guide.ts, where tests hold
+// the example verses to their metre; this page lays them out with the suite's shared parts. The
+// pictures are drawn at build time by Anthem's own code: lines on their beats, a lyric sheet,
+// and a verse as sheet music. Search engines get the breadcrumb, the article's date and the
+// questions as structured data.
 import { article, faqPage, ref, wikipedia } from '@eurth/style/build';
+import Figure from '@eurth/style/components/Figure.astro';
+import Line from '@eurth/style/components/Line.astro';
+import Note from '@eurth/style/components/Note.astro';
 import Page from '@eurth/style/components/Page.astro';
+import PageHead from '@eurth/style/components/PageHead.astro';
+import Toc from '@eurth/style/components/Toc.astro';
+import { lineEdit } from '@eurth/style/line';
 import { site } from '../../eurth.config.mjs';
-import { METRES } from '../anthem/metre.ts';
+import { EXAMPLES as ANTHEMS } from '../anthem/examples.ts';
+import { KIND_PATTERN, METRES } from '../anthem/metre.ts';
+import mark from '../assets/mark.svg?raw';
 import { EXAMPLES, GUIDE, GUIDE_DESCRIPTION, GUIDE_FAQ, GUIDE_HEADLINE, GUIDE_LEAD, GUIDE_UPDATED, SOURCES, SOURCES_READ } from '../content/guide.ts';
+import { beatArt, sheetArt, verseScoreArt } from '../content/pictures.ts';
 
 const title = 'How to write a national anthem';
 const day = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
-const updated = day(GUIDE_UPDATED);
 const example = (id: string) => EXAMPLES.find((e) => e.id === id)!;
 const faq = GUIDE_FAQ.map((item) => ({ q: item.question, a: item.answer }));
+
+// The last section of the guide is its way back to the generator, set apart at the foot.
+const sections = GUIDE.filter((section) => section.id !== 'try-it');
+const tryIt = GUIDE.find((section) => section.id === 'try-it')!;
+const contents = [...sections.map((section) => ({ id: section.id, label: section.heading })), { id: 'questions', label: 'Questions' }, { id: 'sources', label: 'Sources' }];
+
+const teland = ANTHEMS[0]!;
+const head = sheetArt(teland.anthem, teland.settings, { stanzas: 2, width: 720, height: 620 });
+const sung = verseScoreArt(example('e8787').lines, '8787');
 ---
 
 <Page
@@ -23,154 +42,107 @@ const faq = GUIDE_FAQ.map((item) => ({ q: item.question, a: item.answer }));
   crumbs={[{ name: 'Guide', path: '/guide/' }]}
   jsonld={[article(site, { headline: GUIDE_HEADLINE, path: '/guide/', description: GUIDE_DESCRIPTION, updated: GUIDE_UPDATED }), faqPage(faq)]}
 >
-  <article class="eu-prose guide">
-    <p class="eu-kicker">Guide</p>
-    <h1>{title}</h1>
-    <p class="eu-lead">{GUIDE_LEAD}</p>
+  <!-- Anthem's own mark in front of its name: a note that carries the Eurth yurt. -->
+  <Fragment slot="mark" set:html={mark} />
+  <PageHead site={site} kicker="Guide" title={title} updated={GUIDE_UPDATED} lead={GUIDE_LEAD}>
+    <a slot="art" href="/"><img src={head.src} alt={head.alt} width={head.width} height={head.height} /></a>
+  </PageHead>
 
-    <nav aria-label="In this guide">
-      <ol class="contents">
-        {GUIDE.map((section) => <li><a href={`#${section.id}`}>{section.heading}</a></li>)}
-        <li><a href="#questions">Questions</a></li>
-        <li><a href="#sources">Sources</a></li>
-      </ol>
-    </nav>
-
-    {
-      GUIDE.map((section) => (
-        <>
-          <h2 id={section.id}>{section.heading}</h2>
-          {section.blocks.map((block) => {
-            if ('p' in block) return <p set:html={block.p} />;
-            if ('list' in block) return <ul>{block.list.map((item) => <li set:html={item} />)}</ul>;
-            if ('steps' in block) return <ol>{block.steps.map((item) => <li set:html={item} />)}</ol>;
-            if ('table' in block)
-              return (
-                <div class="eu-scroll">
-                  <table>
-                    <thead>
-                      <tr>{block.table.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
-                    </thead>
-                    <tbody>
-                      {block.table.rows.map((row) => (
-                        <tr>{row.map((cell, i) => (i === 0 ? <th scope="row" set:html={cell} /> : <td set:html={cell} />))}</tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              );
-            if ('example' in block) {
-              const e = example(block.example);
-              return (
-                <figure class="eu-card verse">
-                  <figcaption>
-                    <strong>{METRES[e.metre].label}, rhymed {e.scheme}.</strong> {e.caption}
-                  </figcaption>
-                  <ol class="lines">
-                    {e.lines.map((line, i) => (
-                      <li>
-                        <span class="sung">{line}</span>
-                        <span class="eu-data beats">{e.beats[i]}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </figure>
-              );
-            }
-            const m = block.misfit;
-            return (
-              <figure class="eu-card verse">
-                <figcaption set:html={m.why} />
-                <dl class="pair">
-                  <dt>Doesn’t fit</dt>
-                  <dd>
-                    <span class="sung">{m.wrong}</span>
-                    <span class="eu-data beats">{m.wrongBeats}</span>
-                  </dd>
-                  <dt>Fits</dt>
-                  <dd>
-                    <span class="sung">{m.right}</span>
-                    <span class="eu-data beats">{m.rightBeats}</span>
-                  </dd>
-                </dl>
-              </figure>
-            );
-          })}
-        </>
-      ))
-    }
-
-    <h2 id="questions">Questions</h2>
-    <dl>
+  <div class="eu-article">
+    <article class="eu-prose">
       {
-        faq.map((item) => (
+        sections.map((section) => (
           <>
-            <dt>{item.q}</dt>
-            <dd>{item.a}</dd>
+            <h2 id={section.id}>{section.heading}</h2>
+            {section.blocks.map((block) => {
+              if ('p' in block) return <p set:html={block.p} />;
+              if ('list' in block) return <ul>{block.list.map((item) => <li set:html={item} />)}</ul>;
+              if ('steps' in block) return <ol>{block.steps.map((item) => <li set:html={item} />)}</ol>;
+              if ('table' in block)
+                return (
+                  <div class="eu-scroll">
+                    <table>
+                      <thead>
+                        <tr>{block.table.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {block.table.rows.map((row) => (
+                          <tr>{row.map((cell, i) => (i === 0 ? <th scope="row" set:html={cell} /> : <td set:html={cell} />))}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              if ('example' in block) {
+                const e = example(block.example);
+                const kinds = METRES[e.metre].lines!;
+                const art = beatArt(e.beats.map((marked, i) => ({ marked, pattern: KIND_PATTERN[kinds[i]!] })));
+                return (
+                  <Figure>
+                    <img src={art.src} alt={art.alt} width={art.width} height={art.height} />
+                    <Fragment slot="caption">
+                      <strong>{METRES[e.metre].label}, rhymed {e.scheme}.</strong> {e.caption} Large dots are strong beats.
+                    </Fragment>
+                  </Figure>
+                );
+              }
+              const m = block.misfit;
+              const wrong = beatArt([{ marked: m.wrongBeats, pattern: KIND_PATTERN[m.kind] }]);
+              const right = beatArt([{ marked: m.rightBeats, pattern: KIND_PATTERN[m.kind] }]);
+              return (
+                <>
+                  <p set:html={m.why} />
+                  <div class="eu-figures">
+                    <Figure caption={`“${m.wrong}”: the stress falls on a weak beat, which is crossed out.`} verdict="bad" verdictLabel="Doesn’t fit.">
+                      <img src={wrong.src} alt={wrong.alt} width={wrong.width} height={wrong.height} />
+                    </Figure>
+                    <Figure caption={`“${m.right}”: every stress on a strong beat.`} verdict="good" verdictLabel="Fits.">
+                      <img src={right.src} alt={right.alt} width={right.width} height={right.height} />
+                    </Figure>
+                  </div>
+                  <Note>In the generator, Edit lines says the same of any line you type: its count, and where a stress falls wrong.</Note>
+                </>
+              );
+            })}
           </>
         ))
       }
-    </dl>
 
-    <h2 id="sources">Sources</h2>
-    <p>Real anthems are named in this guide and never quoted. Every source was read on {day(SOURCES_READ)}.</p>
-    <ul>
-      {
-        SOURCES.map((source) => (
-          <li>
-            <a href={source.kind === 'wikipedia' ? wikipedia(source.title, site.host) : ref(source.url!, site.host)}>{source.title}</a>, {source.publisher}: {source.note}
-          </li>
-        ))
-      }
-    </ul>
-    <p class="eu-muted">Last updated <time datetime={GUIDE_UPDATED}>{updated}</time>.</p>
-  </article>
+      <h2 id="questions">Questions</h2>
+      <dl>
+        {
+          faq.map((item) => (
+            <>
+              <dt>{item.q}</dt>
+              <dd>{item.a}</dd>
+            </>
+          ))
+        }
+      </dl>
+
+      <h2 id="sources">Sources</h2>
+      <p>Real anthems are named in this guide and never quoted. Every source was read on {day(SOURCES_READ)}.</p>
+      <ul>
+        {
+          SOURCES.map((source) => (
+            <li>
+              <a href={source.kind === 'wikipedia' ? wikipedia(source.title, site.host) : ref(source.url!, site.host)}>{source.title}</a>, {source.publisher}: {source.note}
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+    <Toc items={contents} />
+  </div>
+
+  <div class="eu-next">
+    <div class="eu-next-words">
+      <h2>{tryIt.heading}</h2>
+      {tryIt.blocks.map((block) => ('p' in block ? <p set:html={block.p} /> : null))}
+      <Figure caption="The 8.7.8.7 verse from this guide as Anthem sets it: one note to a syllable, the long lines ending on a weak beat.">
+        <img src={sung.src} alt={sung.alt} width={sung.width} height={sung.height} />
+      </Figure>
+    </div>
+    <a class="eu-btn eu-btn--primary" href="/"><Line icon={lineEdit} /> Open the generator</a>
+  </div>
 </Page>
-
-<style>
-  /* A list of links, not links in a sentence: each is tall enough to press. */
-  .contents {
-    columns: 2 16rem;
-  }
-
-  .contents a {
-    display: inline-flex;
-    align-items: center;
-    min-width: var(--size-target);
-    min-height: var(--size-target);
-  }
-
-  .verse {
-    margin: var(--space-4) 0;
-    gap: var(--space-3);
-  }
-
-  .lines,
-  .pair {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .lines li,
-  .pair dd {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-  }
-
-  .sung {
-    font: var(--type-heading);
-  }
-
-  .beats {
-    color: var(--ink-muted);
-  }
-
-  .pair dt {
-    font-weight: 700;
-  }
-</style>
