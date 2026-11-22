@@ -33,8 +33,11 @@
   import { anthemSection } from '../anthem/profile.ts';
   import { SHEET_SIZES, estimateWidth, sheetSvg, type Measure, type Palette } from '../anthem/sheet.ts';
   import { HIDDEN_THEMES, MOODS, type Theme } from '../anthem/themes.ts';
+  import { completeTune, feelFor, tempoFor, tuneSeed, writeTune, type Tune } from '../anthem/tune.ts';
   import { wikitext } from '../anthem/wikitext.ts';
   import LineRow from './LineRow.svelte';
+  import { playback } from './playback.svelte.ts';
+  import TuneCard from './TuneCard.svelte';
   import { MAX_SYLLABLES, addOwnTheme, fromParam, fromProfile, mainOf, mottoPlace, noteInWords, resultNotes, sayIt, singMotto, splitWords, stanzaName, stressFor, stressInWords, sungTimes, wordsToSay } from './page.ts';
 
   // Passed in by the page: browser code never imports eurth.config.mjs (see the note there).
@@ -64,6 +67,8 @@
   let written = $state.raw<Settings>(cleanSettings(start.settings));
   let anthem = $state.raw<Anthem>(start.anthem);
   let notes = $state.raw<string[]>([]);
+  // The tune the anthem is sung to. It keeps its notes while the words are rewritten.
+  let tune = $state.raw<Tune>(writeTune(start.anthem, start.settings.mood, tuneSeed(start.anthem)));
 
   let ready = $state(false);
   // Once the person has made something, the address bar follows it.
@@ -97,8 +102,10 @@
   const hidden = $derived(HIDDEN_THEMES.filter((t) => form.themes.includes(t.id)));
   const available = $derived(new Set([...themes.map((t) => t.id), ...HIDDEN_THEMES.map((t) => t.id)]));
   const description = $derived(describe(anthem, written));
+  // The line being sung, while the tune plays.
+  const sounding = $derived(playback.note);
   // Before the page has loaded there is no address to read: the site's own, then.
-  const link = $derived(stateLink(toLinkState(written, anthem), { base: ready ? location.href : `${siteUrl}/` }));
+  const link = $derived(stateLink(toLinkState(written, anthem, tune), { base: ready ? location.href : `${siteUrl}/` }));
   const mottoAt = $derived(motto !== '' && lexLoaded && !anthem.stanzas.some((st) => st.lines.some((l) => l.text === motto)) ? mottoPlace(anthem, motto, lex, written) : null);
 
   const palette = $derived.by((): Palette => {
@@ -111,7 +118,7 @@
     const base = profile ?? (written.country === '' ? null : createProfile(written.country));
     if (!base) return null;
     // The file holds the anthem's address on the site itself, wherever this page is being tried.
-    const home = stateLink(toLinkState(written, anthem), { base: `${siteUrl}/` });
+    const home = stateLink(toLinkState(written, anthem, tune), { base: `${siteUrl}/` });
     return setSection(base, 'anthem', anthemSection(anthem, written, home, getSection(base, 'anthem')) as never);
   });
 
@@ -218,6 +225,11 @@
       const off = misfits(result.anthem, next, l).length;
       if (off > 0) tell.push(`${off === 1 ? 'One line you kept no longer fits' : `${off} lines you kept no longer fit`} the metre or the rhyme. ${off === 1 ? 'It is' : 'They are'} left as you wrote ${off === 1 ? 'it' : 'them'}: see Edit lines.`);
     }
+    // The tune keeps the melodies it has and gains one for any new shape of stanza; a new mood
+    // changes how it moves, not its notes.
+    playback.stop();
+    const sameMood = next.mood === written.mood;
+    tune = { ...completeTune(tune, result.anthem, seed), ...(sameMood ? {} : { feel: feelFor(next.mood), bpm: tempoFor(next.mood) }) };
     written = next;
     anthem = result.anthem;
     notes = tell;
@@ -311,6 +323,21 @@
     window.print();
   }
 
+  // ------------------------------------------------------------------------------------- the tune
+
+  function newTune() {
+    seed += 1;
+    // Another melody, in a key of its own; the tempo the person chose stays.
+    tune = { ...writeTune(anthem, written.mood, seed), bpm: tune.bpm };
+    touched = true;
+    toast('A new tune. Press Play to hear it.');
+  }
+
+  function changeTune(next: Tune) {
+    tune = next;
+    touched = true;
+  }
+
   // ------------------------------------------------------------------------------------ arriving
 
   async function loaded(next: EurthProfile) {
@@ -322,8 +349,10 @@
     includeText = form.include.join(', ');
     motto = from.motto;
     if (from.anthem) {
+      playback.stop();
       written = cleanSettings(from.settings);
       anthem = from.anthem;
+      tune = completeTune(from.tune ?? writeTune(from.anthem, written.mood, tuneSeed(from.anthem)), from.anthem, tuneSeed(from.anthem));
       notes = [];
       touched = true;
       toast(`${name} is loaded, anthem and all.`);
@@ -368,6 +397,7 @@
       if (arrived.anthem) {
         written = cleanSettings(arrived.settings);
         anthem = arrived.anthem;
+        tune = completeTune(arrived.tune ?? writeTune(arrived.anthem, written.mood, tuneSeed(arrived.anthem)), arrived.anthem, tuneSeed(arrived.anthem));
         notes = [];
         touched = true;
       }
@@ -385,7 +415,7 @@
 
   // The address bar follows the anthem, so the link can be copied from there too.
   $effect(() => {
-    const state = toLinkState(written, anthem);
+    const state = toLinkState(written, anthem, tune);
     if (ready && touched) stateToLocation(state);
   });
 
@@ -521,6 +551,7 @@
     <p class="eu-help" aria-live="polite">{dirty ? 'The settings have changed. Press Write lyrics to use them; lines you typed or locked are kept.' : 'Press it again for another anthem. Lines you typed or locked are kept.'}</p>
   </form>
 
+  <div class="results">
   <section class="eu-card result" aria-labelledby="anthem-kicker" bind:this={sheet}>
     <div class="top">
       <h2 id="anthem-kicker" class="eu-kicker">Your anthem</h2>
@@ -563,7 +594,7 @@
             </ol>
           {:else}
             <p class="lines">
-              {#each stanza.lines as line, li (li)}<span class="line" style:--at="{times[si]?.[li] ?? 0}ms">{line.text}</span>{/each}
+              {#each stanza.lines as line, li (li)}<span class="line" class:sounding={sounding?.stanza === si && sounding.line === li} style:--at="{times[si]?.[li] ?? 0}ms">{line.text}</span>{/each}
             </p>
           {/if}
         </section>
@@ -628,6 +659,9 @@
       The link holds every word. The profile file carries your nation from one Eurth tool to the next: load it to fill in the country, its capital and its cities{saved ? '' : '; name your country to save one'}. Nothing is kept in this browser.
     </p>
   </section>
+
+  <TuneCard {anthem} settings={written} {tune} {lex} counted={lexLoaded} onwords={() => void loadLexicon()} onchange={changeTune} onnew={newTune} {measure} {palette} madeWith={`${siteName}, ${siteHost}`} />
+  </div>
 </div>
 
 <style>
@@ -680,6 +714,13 @@
   .said {
     grid-column: 1 / -1;
     margin: 0;
+  }
+
+  .results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-width: 0;
   }
 
   .result {
@@ -743,6 +784,13 @@
 
   .line {
     display: block;
+  }
+
+  /* The line being sung, while the tune plays: underlined, so not by colour alone. */
+  .sounding {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
 
   /* The signature touch: each line arrives in its turn, as if being sung. */

@@ -53,7 +53,11 @@ export function splitWord(word: string, count: number): string[] {
   while (spans.length > count && spans.length > 1) {
     const faint = spans.findIndex(([from, to], i) => i > 0 && i < spans.length - 1 && to - from === 1 && letters[from] === 'e');
     if (faint !== -1) {
-      spans = spans.filter((_, i) => i !== faint);
+      // A silent e belongs to the syllable before it ("home-ward", "love-ly"); in "ev-ery" and
+      // its kin the e is simply not sung, and goes with what follows.
+      const [at] = spans[faint]!;
+      const silent = at - spans[faint - 1]![1] === 1 && !letters.startsWith('ever');
+      spans = spans.flatMap((span, i): [number, number][] => (i === faint ? [] : i === faint - 1 && silent ? [[span[0], at + 1]] : [span]));
       continue;
     }
     let join = 1;
@@ -95,9 +99,23 @@ function cutBetween(letters: string, from: number, to: number, last: boolean): n
     units.push(pair ?? letters[i]!);
     i += (pair ?? ' ').length;
   }
-  // One sound goes with the vowel after it, unless it is one that closes a syllable; of
-  // several, the first stays behind and the rest go on.
+  // Before a final "ing" the word's own consonants stay with it ("meet-ing", "turn-ing"),
+  // unless one is doubled ("run-ning").
+  if (last && /^ings?$/.test(letters.slice(to))) {
+    const doubled = to - from === 2 && letters[from] === letters[from + 1] && 'bdgmnprt'.includes(letters[from]!);
+    return doubled ? from + 1 : to;
+  }
+  // One sound goes with the vowel after it, unless it is one that closes a syllable.
   if (units.length === 1) return STAY.has(units[0]!) ? to : from;
+  // A consonant and r go on together ("day-break", "se-cret"). After a short opening such as
+  // "a", "be" or "re", so does a consonant and l, or tw ("re-ply", "be-tween"). Otherwise the
+  // first sound stays behind and the rest go on ("up-lands", "har-bour", "coun-try").
+  if (units.length === 2) {
+    const [first, second] = units as [string, string];
+    if (second === 'r' && 'bcdfgpt'.includes(first)) return from;
+    const opening = /^(a|be|de|re|pre|pro|se)$/.test(letters.slice(0, from));
+    if (opening && ((second === 'l' && 'bcfgp'.includes(first)) || (first === 't' && second === 'w'))) return from;
+  }
   return from + units[0]!.length;
 }
 

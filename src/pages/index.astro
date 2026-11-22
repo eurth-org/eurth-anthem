@@ -110,6 +110,12 @@ const featureList = [
       background: var(--paper);
     }
 
+    /* One thing at a time goes on paper: the lyric sheet, or (when asked for) the sheet music. */
+    html[data-print='score'] .result,
+    html:not([data-print='score']) .tune {
+      display: none !important;
+    }
+
     @page {
       margin: 18mm;
     }

@@ -19,6 +19,8 @@ export const site = defineSite({
     { href: '/glossary/', label: 'Glossary' },
   ],
   repo: 'https://github.com/eurth-org/eurth-anthem',
+  // The tune can be played: the footer offers the sound switch.
+  sound: true,
   ogAlt: 'Anthem, by Eurth, at anthem.eurth.org: the Eurth yurt beside the first verse of a national anthem on a lyric sheet.',
   llms: `## How it writes
 

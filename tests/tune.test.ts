@@ -231,6 +231,19 @@ describe('the syllables of a line', () => {
     expect(splitWord('glorious', 2)).toHaveLength(2);
     expect(splitWord('strength', 2)).toEqual(['strength']);
     expect(splitWord("o'er", 1)).toEqual(["o'er"]);
+    expect(splitWord('homeward', 2)).toEqual(['home', 'ward']);
+    expect(splitWord('every', 2)).toEqual(['ev', 'ery']);
+    expect(splitWord('meeting', 2)).toEqual(['meet', 'ing']);
+    expect(splitWord('running', 2)).toEqual(['run', 'ning']);
+    expect(splitWord('singing', 2)).toEqual(['sing', 'ing']);
+    expect(splitWord('reply', 2)).toEqual(['re', 'ply']);
+    expect(splitWord('across', 2)).toEqual(['a', 'cross']);
+    expect(splitWord('uplands', 2)).toEqual(['up', 'lands']);
+    expect(splitWord('daybreak', 2)).toEqual(['day', 'break']);
+    expect(splitWord('country', 2)).toEqual(['coun', 'try']);
+    expect(splitWord('between', 2)).toEqual(['be', 'tween']);
+    expect(splitWord('people', 2)).toEqual(['peo', 'ple']);
+    expect(splitWord('daughters', 2)).toEqual(['daugh', 'ters']);
   });
 
   it('lays syllables under notes, and says when they don’t come out even', () => {
@@ -322,5 +335,63 @@ describe('the tune in the link', () => {
       expect(back?.anthem).toEqual(teland.anthem);
       expect(back?.tune).toBeNull();
     }
+  });
+});
+
+describe('the sheet music', () => {
+  const wordsFor = (e: (typeof EXAMPLES)[number]) =>
+    e.anthem.stanzas.map((st) => st.lines.map((line, li) => underNotes(lineSyllables(line.text, lex, e.settings.own, KIND_PATTERN[st.kinds[li]!]).syllables, KIND_PATTERN[st.kinds[li]!].length).under));
+
+  it('prints each melody once, with the words of every stanza sung to it underneath', async () => {
+    const { layoutScore } = await import('../src/anthem/score.ts');
+    const score = layoutScore(teland.anthem, teland.settings, writeTune(teland.anthem, 'solemn', 5), wordsFor(teland));
+    expect(score.parts.map((p) => p.title)).toEqual(['Verses 1 and 2', 'Chorus']);
+    expect(score.sub).toMatch(/^National anthem of Teland · [A-G]( flat)? major · 76 beats a minute$/);
+    for (const part of score.parts) expect(part.systems).toHaveLength(4);
+    const first = score.parts[0]!.systems[0]!;
+    const texts = first.marks.flatMap((m) => (m.t === 'text' ? [m.text] : []));
+    expect(texts).toEqual(expect.arrayContaining(['1.', '2.', 'Home', 'pa', 'tient', 'daugh', 'ters,', 'Give', 'home', 'ward']));
+    expect(first.alt).toMatch(/^Line 1\. Notes: .* quarter.*\. Words: Home of patient sons and daughters, \/ Give the homeward fleet a greeting,$/);
+    const three = EXAMPLES.find((e) => e.id === 'skarholt')!;
+    expect(layoutScore(three.anthem, three.settings, writeTune(three.anthem, 'march', 5), wordsFor(three)).parts.map((p) => p.title)).toEqual(['Verses 1 to 3', 'Chorus']);
+  });
+
+  it('draws a note for every syllable, inside its system, for every example in both sways', async () => {
+    const { layoutScore, scoreSvg } = await import('../src/anthem/score.ts');
+    const { LIGHT } = await import('../src/anthem/sheet.ts');
+    for (const e of EXAMPLES) {
+      for (const seed of [3, 4]) {
+        const tune = { ...writeTune(e.anthem, e.settings.mood, seed), feel: seed === 3 ? ('duple' as const) : ('triple' as const) };
+        const score = layoutScore(e.anthem, e.settings, tune, wordsFor(e));
+        const heads = score.parts.flatMap((p) => p.systems.flatMap((s) => s.marks.filter((m) => m.t === 'glyph' && (m.g === 'noteheadBlack' || m.g === 'noteheadHalf'))));
+        expect(heads.length, e.id).toBe(tune.parts.reduce((n, p) => n + p.lines.flat().length, 0));
+        for (const part of score.parts) {
+          for (const system of part.systems) {
+            expect(system.marks.filter((m) => m.t === 'glyph' && m.g === 'gClef')).toHaveLength(1);
+            for (const m of system.marks) {
+              const xs = m.t === 'line' ? [m.x1, m.x2] : [m.x];
+              const ys = m.t === 'line' ? [m.y1, m.y2] : [m.y];
+              for (const x of xs) expect(x >= 0 && x <= system.width, `${e.id}: ${JSON.stringify(m)}`).toBe(true);
+              for (const y of ys) expect(y >= 0 && y <= system.height, `${e.id}: ${JSON.stringify(m)}`).toBe(true);
+            }
+          }
+        }
+        const svg = scoreSvg(score, LIGHT, 'anthem.eurth.org');
+        expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 872 \d+"/);
+        expect(svg).not.toContain('NaN');
+        expect(svg).not.toContain('undefined');
+      }
+    }
+  });
+
+  it('never lets a title or a typed line become markup in the picture', async () => {
+    const { layoutScore, scoreSvg } = await import('../src/anthem/score.ts');
+    const { LIGHT } = await import('../src/anthem/sheet.ts');
+    const nasty = { ...teland.anthem, title: '<script>alert(1)</script>', stanzas: teland.anthem.stanzas.map((st, i) => (i === 0 ? { ...st, lines: st.lines.map((l, li) => (li === 0 ? { ...l, text: '<b>Home</b> & "hearth" of sons and daughters', typed: true } : l)) } : st)) };
+    const words = nasty.stanzas.map((st) => st.lines.map((line, li) => underNotes(lineSyllables(line.text, lex, {}, KIND_PATTERN[st.kinds[li]!]).syllables, KIND_PATTERN[st.kinds[li]!].length).under));
+    const svg = scoreSvg(layoutScore(nasty, teland.settings, writeTune(nasty, 'solemn', 5), words), LIGHT);
+    expect(svg).not.toContain('<script>');
+    expect(svg).not.toContain('<b>');
+    expect(svg).toContain('&lt;script&gt;');
   });
 });

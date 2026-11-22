@@ -196,6 +196,8 @@ export interface FromFile {
   settings: Settings;
   /** The anthem the file holds, if it holds one this page can read. */
   anthem: Anthem | null;
+  /** Its tune, when the file's link carries one. */
+  tune: Tune | null;
   /** The nation's motto, when it has one. */
   motto: string;
 }
@@ -216,7 +218,7 @@ export function fromProfile(profile: unknown, current: Settings, host: string, l
     try {
       const url = new URL(section.link);
       const read = url.protocol === 'https:' && url.host === host ? fromParam(url.searchParams.get('d')) : null;
-      if (read?.anthem) return { settings: read.settings, anthem: read.anthem, motto: from.motto };
+      if (read?.anthem) return { settings: read.settings, anthem: read.anthem, tune: read.tune, motto: from.motto };
     } catch {
       // Not a link at all: carry on with what else the file has.
     }
@@ -225,7 +227,7 @@ export function fromProfile(profile: unknown, current: Settings, host: string, l
   const words = suggestedWords(from);
   const settings = cleanSettings({ ...current, country: from.country || current.country, include: words.length > 0 ? words : current.include });
   const theirs = section ? foreignAnthem(section, settings, lex) : null;
-  return theirs ? { ...theirs, motto: from.motto } : { settings, anthem: null, motto: from.motto };
+  return theirs ? { ...theirs, tune: null, motto: from.motto } : { settings, anthem: null, tune: null, motto: from.motto };
 }
 
 /**
