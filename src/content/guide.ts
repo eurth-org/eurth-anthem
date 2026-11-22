@@ -47,7 +47,9 @@ export interface Source {
   note: string;
 }
 
-export const GUIDE_UPDATED = '2026-11-16';
+export const GUIDE_UPDATED = '2026-11-22';
+/** The day every source was read. */
+export const SOURCES_READ = '2026-11-16';
 export const GUIDE_HEADLINE = 'How to write a national anthem: what anthems say, and how to make the words fit a tune';
 export const GUIDE_DESCRIPTION =
   'How to write a national anthem for a fictional nation: what anthems say, hymn metres explained, fitting words to a tune, translations and short versions.';
@@ -235,6 +237,9 @@ export const GUIDE: readonly Section[] = [
       {
         p: 'Open the <a href="/">generator</a>, choose a metre and two or three themes, and read the result aloud. Write again the lines that don’t sound like your nation, lock the ones that do, and type your own over the rest. The <a href="/examples/">examples</a> show finished anthems in every metre, and the <a href="/glossary/">glossary</a> explains the terms. When it is ready, give it a country: <a href="https://eurth.org">Eurth</a> has a world for it to live in.',
       },
+      {
+        p: 'Then hear it. Anthem writes a tune for your words as well, one note to a syllable, in a <a href="/glossary/#key">key</a> a crowd can reach. Press Play, or Sing along to follow the words as they light up. The tune is plain on purpose, the kind that can be picked up in one hearing, and it stays the same while you rewrite the lines. Print it as a <a href="/glossary/#lead-sheet">lead sheet</a>, or take it away as a <a href="/glossary/#midi-file">MIDI file</a> for a music program to dress up. Any hymn tune of the same metre will carry the words just as well.',
+      },
     ],
   },
 ];
@@ -263,7 +268,7 @@ export const GUIDE_FAQ: readonly { question: string; answer: string }[] = [
   },
 ];
 
-/** Every source was read on the day in GUIDE_UPDATED. */
+/** Every source was read on the day in SOURCES_READ. */
 export const SOURCES: readonly Source[] = [
   { id: 'national-anthem', kind: 'wikipedia', title: 'National anthem', publisher: 'Wikipedia', note: 'most anthems are hymns or marches in style; anthems in several languages; anthems without words.' },
   { id: 'metre-hymn', kind: 'wikipedia', title: 'Metre (hymn)', publisher: 'Wikipedia', note: 'how hymn metres are written, the named metres, and singing a text to any tune of its metre.' },

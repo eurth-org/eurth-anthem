@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { definedTermSet, githubLinksAllowed, ref, wikipedia } from '@eurth/style/build';
 import Page from '@eurth/style/components/Page.astro';
 import { site } from '../../eurth.config.mjs';
+import { BRAVURA_CREDIT } from '../anthem/glyphs.ts';
 import { DICTIONARY_CREDIT, GLOSSARY, GLOSSARY_DESCRIPTION, GLOSSARY_TITLE, termId } from '../content/glossary.ts';
 
 const terms = GLOSSARY.flatMap((group) => group.terms.map((t) => ({ id: termId(t.term), term: t.term, definition: t.text })));
@@ -33,6 +34,7 @@ const home = githubLinksAllowed() ? ref(DICTIONARY_CREDIT.url, site.host) : wiki
       <ul class="contents">
         {GLOSSARY.map((group) => <li><a href={`#${group.id}-terms`}>{group.title}</a></li>)}
         <li><a href="#dictionary">The pronunciation dictionary</a></li>
+        <li><a href="#music-font">The music font</a></li>
       </ul>
     </nav>
 
@@ -60,6 +62,10 @@ const home = githubLinksAllowed() ? ref(DICTIONARY_CREDIT.url, site.host) : wiki
     <p>{DICTIONARY_CREDIT.text}</p>
     <p><a href={home}>{DICTIONARY_CREDIT.name}</a> ({DICTIONARY_CREDIT.short}) is shared under {DICTIONARY_CREDIT.licence}, which asks that its notice travels with every copy. Here it is in full.</p>
     <pre class="eu-data eu-scroll licence" tabindex="0" role="region" aria-label="The licence of the CMU Pronouncing Dictionary">{licence}</pre>
+
+    <h2 id="music-font">The music font</h2>
+    <p>{BRAVURA_CREDIT.text}</p>
+    <p>{BRAVURA_CREDIT.copyright} It is shared under {BRAVURA_CREDIT.licence}: <a href={BRAVURA_CREDIT.licencePath}>read the licence in full</a>.</p>
   </article>
 </Page>
 

@@ -125,6 +125,8 @@ Anthem’s lyric sheet keeps the same rule. When a picture is too small for the 
 
 Open the [generator](/), choose a metre and two or three themes, and read the result aloud. Write again the lines that don’t sound like your nation, lock the ones that do, and type your own over the rest. The [examples](/examples/) show finished anthems in every metre, and the [glossary](/glossary/) explains the terms. When it is ready, give it a country: [Eurth](https://eurth.org) has a world for it to live in.
 
+Then hear it. Anthem writes a tune for your words as well, one note to a syllable, in a [key](/glossary/#key) a crowd can reach. Press Play, or Sing along to follow the words as they light up. The tune is plain on purpose, the kind that can be picked up in one hearing, and it stays the same while you rewrite the lines. Print it as a [lead sheet](/glossary/#lead-sheet), or take it away as a [MIDI file](/glossary/#midi-file) for a music program to dress up. Any hymn tune of the same metre will carry the words just as well.
+
 ## Questions
 
 **What does 8.7.8.7 mean?** It is a hymn metre: the number of syllables in each line of a verse. 8.7.8.7 is four lines of eight, seven, eight and seven syllables. Any words in that metre can be sung to any tune in it, as long as the beat matches.
@@ -157,4 +159,4 @@ Open the [generator](/), choose a metre and two or three themes, and read the re
 - [Swiss Psalm](https://en.wikipedia.org/wiki/Swiss_Psalm), Wikipedia: Switzerland’s anthem, written in German and adapted into three more languages.
 - [National anthem of South Africa](https://en.wikipedia.org/wiki/National_anthem_of_South_Africa), Wikipedia: two songs joined in 1997, in five languages.
 
-Last updated 2026-11-16.
+Last updated 2026-11-22.

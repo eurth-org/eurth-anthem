@@ -1,6 +1,6 @@
 # Glossary of anthem and hymn metre terms
 
-Made by `npm run content` from `src/content/glossary.ts`: 62 terms.
+Made by `npm run content` from `src/content/glossary.ts`: 70 terms.
 
 ## The song
 
@@ -76,6 +76,14 @@ What happens when the words meet music.
 - **Contrafactum** `#contrafactum`: New words written for a tune that already exists. Several national anthems are contrafacta of older songs.
 - **Melisma** `#melisma`: Several notes sung on one syllable. It is how a singer stretches a short line over a longer phrase of music; hymns use it sparingly.
 - **Unison** `#unison`: Everyone singing the same notes. Anthems are written to work in unison, without a choir.
+- **Key** `#key`: The scale a tune is written in, named after its home note: C major, G major. Moving a tune to a lower or a higher key changes how high it lies for the voice, and nothing else.
+- **Keynote** (tonic) `#keynote`: The home note of a key, the one a tune comes to rest on. Every tune Anthem writes ends on it.
+- **Tempo** `#tempo`: How fast a tune goes, counted in beats a minute. A solemn hymn sits near 76, a march near 108.
+- **Bar** (measure) `#bar`: A group of beats with the strongest first, marked off on the staff by upright lines. Anthem writes four beats to the bar, or three for a pastoral anthem.
+- **Time signature** `#time-signature`: The two numbers at the start of a staff: how many beats are in a bar, and which kind of note counts as one beat. Four over four is four quarter notes to the bar.
+- **Lead sheet** `#lead-sheet`: Sheet music at its plainest: the melody on one staff with the words under the notes, and nothing else. It is what Anthem draws and prints.
+- **Sing along** (karaoke) `#sing-along`: Words shown to singers with each syllable lit as its note sounds. Anthem plays the tune and lights the words; it does not listen, and there is no microphone.
+- **MIDI file** `#midi-file`: A small file that holds the notes of a tune, not its sound, so that any music program can play, print or rearrange it. Anthem’s carries the words too, a syllable to a note.
 
 ## In the tool
 

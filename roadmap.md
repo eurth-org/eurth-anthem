@@ -6,14 +6,23 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 ## Where to pick up
 
-**16 November 2026.** The engine, the words and the site are all built and pushed, and CI is green on `main`: types, the build, 210 tests (about 5,000 anthems), axe with no findings, the smoke test in real Chrome, and Lighthouse on all four pages. Nothing is deployed: the door is closed until 21 December.
+**22 November 2026.** The engine, the words, the site and now the music are built: a tune written by rule for the words, played in the browser, a karaoke window, sheet music that prints, and a MIDI file. `npm run check`, `npm run build`, `npm test` (241 tests, about 5,000 anthems), `npm run axe` and `npm run smoke` pass. Nothing is deployed: the door is closed until 21 December.
 
 What is left before the door, in order:
 
 1. **Stijn's review of the phrase banks.** All eleven batches are drafted, 1,953 lines, in `src/anthem/bank/`, each with its page in `content/review/`. **None is marked reviewed.** Apply his notes on a batch as they come, and set `reviewed: true` in its file only when he says so. This is the one thing that blocks the launch: a build for the door ships reviewed batches only, and `tools/build-bank.ts` stops the build if those can't write a whole anthem. The launch workflow would fail on the evening of 20 December rather than ship an unreviewed line. Try it with `ANTHEM_BANK=reviewed npm run generate`.
-2. **Stijn's read of the guide and the glossary** (`content/guide.md`, `content/glossary.md`, or the pages themselves with `npm run preview`).
-3. **After the reviews:** freeze the examples again (`npm run examples -- --all`, then look at each: `-- --find <id> 3` shows other seeds), make the images again (`npm run images`), and raise the re-roll floor in `tests/generate.test.ts` to 0.9 by giving a third word to the rhyme sounds that still have two.
-4. **Try it by hand** on a phone and with a screen reader: Edit lines, the print sheet, the pictures in each size, a profile file loaded and saved. (Tried by script in real Chrome on 16 November: every picture size and format, the print sheet on one page, the link bringing the words back, Calderwyn's profile loaded and saved with every other section untouched.)
+2. **The handbook moved on: @eurth/style went from 1.3.0 to 1.10.0 on 16 November**, and the site was built against 1.3.0. The shell (blue bars, footer, colours) came by itself with the nightly update. What Anthem still owes the newer handbook, none of it done yet:
+   - **A mark of its own** with the yurt in it, for the header (`Page`'s `mark` slot), the favicon, the home-screen icons and the sharing image.
+   - **Sections as cards**: the form is one long card. Split it into cards with `eu-card-title` headings and icons (the nation, the themes, the shape, your words), as the tune card already is.
+   - **"Save & share" and "Export" cards**: Copy Markdown in the share row, `ExportPanel.svelte` with Markdown first and wikitext beside it, and the picture's downloads in a row that begins "Download as".
+   - **Random** in the toolbar (`RandomButton.svelte`, with `guard`).
+   - **Written pages from the shared parts**, with pictures: `PageHead.astro`, `Toc.astro`, `Figure.astro`, `Note.astro` and `eu-next` on the guide; `eu-terms` on the glossary; `eu-gallery` with `eu-tile` on the examples, each with a picture (the lyric sheet and the sheet music can both be drawn at build time).
+   - **line-md icons** where something happens, and `ThanksItem.astro` lines in the footer's `thanks` slot in place of the one `inspirations` sentence.
+3. **Stijn's read of the guide and the glossary** (`content/guide.md`, `content/glossary.md`, or the pages themselves with `npm run preview`), **and a listen to the tunes.** Nobody has heard them yet: they were written and checked by rule and on paper, not by ear. Try several metres and moods and say what sounds wrong.
+4. **After the reviews:** freeze the examples again (`npm run examples -- --all`, then look at each: `-- --find <id> 3` shows other seeds), make the images again (`npm run images`), and raise the re-roll floor in `tests/generate.test.ts` to 0.9 by giving a third word to the rhyme sounds that still have two.
+5. **Try it by hand** on a phone and with a screen reader: Edit lines, the print sheet, the pictures in each size, a profile file loaded and saved, Play and Sing along (on an iPhone too, where sound needs a tap and the silent switch off), the printed sheet music. (Tried by script in real Chrome on 16 and 22 November: every picture size and format, both print sheets, the link bringing words and tune back, Calderwyn's profile loaded and saved, Play, the karaoke following the notes, key, tempo and the MIDI file.)
+
+On this machine Homebrew's Node 26 stopped starting on 22 November (a library it was built against was upgraded under it); `brew reinstall node` should mend it. Node 24 at `/opt/homebrew/opt/node@24/bin` builds and tests the site meanwhile. CI is not affected.
 
 Handy while writing the banks:
 
@@ -24,7 +33,7 @@ Handy while writing the banks:
 
 Waiting on others:
 
-- **@eurth/profile**'s `anthem` section holds `title` and `lyrics`. The brief also wants the metre and the settings, so [pull request 4](https://github.com/eurth-org/eurth-profile/pull/4) there adds four optional fields: `metre`, `rhyme`, `mood` and `themes`. **It is open and waiting to be merged.** Anthem writes the four fields already: the section keeps unknown keys.
+- **@eurth/profile**'s `anthem` section holds `title` and `lyrics`. The brief also wants the metre and the settings, so [pull request 4](https://github.com/eurth-org/eurth-profile/pull/4) there adds four optional fields: `metre`, `rhyme`, `mood` and `themes`. **It is open and waiting to be merged.** Anthem writes the four fields already: the section keeps unknown keys. The tune travels in the section's `link`, not in fields of its own.
 - **IIWiki's lyrics markup:** Stijn to say whether IIWiki has the `<poem>` tag and an anthem infobox template. Until then the wiki export uses plain wikitext that works on any MediaWiki.
 
 ## How it writes
@@ -53,6 +62,13 @@ Decided here so every later step agrees.
 - **Words to include get more than one go.** An anthem takes about a millisecond to write, so when one of the person's words finds no line, the page writes up to thirty more and keeps the one that seats the most.
 - **A theme typed by hand** is switched on if the bank has lines for it (that is how the emu is found). Any other word joins the words to include, and the page says so: there are no lines about it to choose.
 - **The bank and the dictionary are two files beside the page,** fetched after it: the compiled bank (about 53 KB compressed) at once, the dictionary (about 570 KB) a moment later and read a piece at a time, so nothing waits on it. Both are kept by the service worker with the rest of the app.
+- **The tune is written by rule, like the words** (`tune.ts`). One note to a syllable. The rhythm is the metre's own: strong syllables on the strong beats of the bar, a line that starts weak beginning on the upbeat, each line eight slots long and its last note held, three beats at most, while the singers breathe. In four beats to the bar every syllable is a quarter note; a pastoral anthem goes in three, a strong syllable twice as long as a weak one. The melody is a seeded walk along a major scale that moves mostly by step, leans on the notes of the home chord on strong beats, never leaps more than a fifth, and ends each line on a planned note: the last on the keynote, the second on one that asks for more. Lines of the same shape share their notes (most tunes go A B A B), which is what makes a tune a tune. No real tune is used or imitated.
+- **A melody for each shape of stanza.** The verses of a fixed metre share one, printed once with every verse's words under it; the chorus has its own; in free verse each shape of stanza has one. The chorus is sung again after every verse.
+- **The tune stays while the words change.** Write lyrics keeps the melodies it has and adds one only for a new shape of stanza; a new mood changes the tempo and the sway, not the notes. "New tune" is the only thing that throws one away. The link carries the notes themselves, a letter each, so a tune survives changes to the rule that wrote it.
+- **Six keys, in two ranges.** A melody lies either above its keynote (B flat, C, D major) or around it (E flat, F, G major), from A below middle C to the E a tenth above it at the widest. Only keys of the same range are offered for a tune, so changing key never puts it out of reach.
+- **The sound is made in the browser** (`sound.ts`): two plain oscillators a note, scheduled on the Web Audio clock, a bar counted in. No sound files. Sound is off until Play is pressed; pressing it switches the suite's sound setting on, so the footer's switch shows it and stops it.
+- **Sing along lights syllables, and listens to nothing.** A word is cut into as many pieces as it has syllables in the scansion (exact), at places worked out from its spelling (a guess that may land a letter off). A line with more or fewer syllables than notes is said to be so, and never bent: its last syllable is held, or its last note carries the rest.
+- **The sheet music is a lead sheet** (`score.ts`): melody and words, no harmony. Staff, stems, bar lines and spacing are drawn by Anthem; the clef, note heads, accidentals, rests and time signatures are outlines from the Bravura font, under the SIL Open Font License (`data/bravura/`). A note is never held across a bar line, so there are no ties to draw.
 - **The emu chorus changes metre.** "And never once gave up the field" is eight syllables, weak first, so it fits none of the three metres' last lines. With the emu theme the chorus is written in 8.8.8.8 and the sheet says so. A refrain in its own metre is ordinary in hymn books, and the rule that every line scans in its stated metre holds. The other stanzas leave "field" and its rhymes alone, so the chorus has them all; a few lines about tall grey birds come only in that chorus.
 
 ## Next
@@ -102,11 +118,21 @@ Plain TypeScript in `src/anthem/`, data in `src/anthem/bank/` and `data/`, tests
 21. CI, and the launch workflow: `LAUNCH_AT` is `2026-12-21T00:00:00+01:00`, the scheduled run starts at 22:30 UTC on 20 December, and it also runs by hand. No custom domain and no workers.dev deploy before then. **Done;** delete `launch.yml` once the tool is live.
 22. README (use, development, deployment), docs/feedback-log.md, and the handbook's checklist. **Done but for the checklist's last line:** deployed at its door.
 
+### Phase 3: the music (asked for on 16 November, built on 22 November)
+
+23. **The tune** (`tune.ts`): rhythm from the metre, melody by rule and seed, six keys, tempo and sway from the mood; the anthem as it is sung, with the chorus after every verse. **Done.**
+24. **Syllables** (`syllables.ts`): each line cut into the syllables it is sung on, laid under its notes. **Done.**
+25. **The tune in the link, and as a MIDI file** (`link.ts`, `midi.ts`): the notes travel with the words; the file carries tempo, key, time and the words as lyric events. **Done.**
+26. **Play** (`sound.ts`, `playback.svelte.ts`, `TuneCard.svelte`): Play and Stop, key, tempo, New tune; the line being sung is underlined on the sheet. **Done.**
+27. **Sing along** (`Karaoke.svelte`): the words large, a stanza at a time, each syllable lit and then underlined; a bar counted in; pause, from the top, tempo; Escape closes and stops. **Done.**
+28. **Sheet music** (`score.ts`, `glyphs.ts`, `ScoreView.svelte`): shown in the tune card, printed by itself on A4 or Letter, downloaded as SVG or PNG. **Done.**
+
 ### After launch
 
-- A soft note for each line as it is sung in, for visitors who switch sound on (`playTones`, and `site.sound` so the footer offers the switch).
 - Wiki export for IIWiki's own lyrics and anthem templates, once we know which it has.
-- Tunes to sing it to: well-known public-domain hymn tunes listed by metre in the Guide (names only).
+- The tune in a minor key for a solemn anthem that wants one, and a second voice or simple chords under the melody.
+- Tunes to sing it to besides its own: well-known public-domain hymn tunes listed by metre in the Guide (names only).
+- A line's own rhythm for a typed line that doesn't fit the metre, so that it can be sung as written.
 
 ## Releases
 
@@ -116,7 +142,9 @@ None yet.
 
 - **An AI model or any writing service.** The tool must cost nothing and send nothing anywhere. Every word comes from banks written for it.
 - **Words from real anthems, hymns or songs,** quoted or adapted, in the banks, the examples or the Guide.
-- **Music.** No melody, score or audio. Anthem writes words that fit a metre; the tune is yours.
+- **Listening to the singer.** No microphone, no recording, no scoring of how well you sang: the karaoke plays and shows, and that is all. (Music itself was on this list until 16 November 2026, when Stijn asked for it: see Phase 3.)
+- **Harmony, real instruments or recorded sound.** The tune is one line of melody made by the browser's own oscillators. A MIDI file is there for anyone who wants to arrange it properly.
+- **Real hymn tunes or anthems' melodies** in the generator. Its tunes are written by rule, as its words are.
 - **Languages other than English,** for now. Scanning and rhyme depend on a pronunciation dictionary, and the one bundled is English. The Guide covers writing a translation by hand.
 - **Near rhymes from the generator.** It uses true rhymes only. You can type any line you like over its own.
 - **Accounts, or anthems kept on a server.** An anthem lives in its link or in the profile file; nothing is stored.

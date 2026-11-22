@@ -7,10 +7,11 @@ import { article, faqPage, ref, wikipedia } from '@eurth/style/build';
 import Page from '@eurth/style/components/Page.astro';
 import { site } from '../../eurth.config.mjs';
 import { METRES } from '../anthem/metre.ts';
-import { EXAMPLES, GUIDE, GUIDE_DESCRIPTION, GUIDE_FAQ, GUIDE_HEADLINE, GUIDE_LEAD, GUIDE_UPDATED, SOURCES } from '../content/guide.ts';
+import { EXAMPLES, GUIDE, GUIDE_DESCRIPTION, GUIDE_FAQ, GUIDE_HEADLINE, GUIDE_LEAD, GUIDE_UPDATED, SOURCES, SOURCES_READ } from '../content/guide.ts';
 
 const title = 'How to write a national anthem';
-const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${GUIDE_UPDATED}T12:00:00Z`));
+const day = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+const updated = day(GUIDE_UPDATED);
 const example = (id: string) => EXAMPLES.find((e) => e.id === id)!;
 const faq = GUIDE_FAQ.map((item) => ({ q: item.question, a: item.answer }));
 ---
@@ -112,7 +113,7 @@ const faq = GUIDE_FAQ.map((item) => ({ q: item.question, a: item.answer }));
     </dl>
 
     <h2 id="sources">Sources</h2>
-    <p>Real anthems are named in this guide and never quoted. Every source was read on {updated}.</p>
+    <p>Real anthems are named in this guide and never quoted. Every source was read on {day(SOURCES_READ)}.</p>
     <ul>
       {
         SOURCES.map((source) => (

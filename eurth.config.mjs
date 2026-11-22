@@ -10,7 +10,7 @@ export const site = defineSite({
   name: 'Anthem',
   url: 'https://anthem.eurth.org',
   title: 'Anthem: free online national anthem maker for worldbuilders',
-  description: 'A free online national anthem maker for worldbuilders: original lyrics for your fictional nation, in a real hymn metre and rhyme scheme. Runs in your browser; no account, no AI.',
+  description: 'A free online national anthem maker for worldbuilders: original lyrics for your fictional nation in a real hymn metre, with a tune to sing them to. Runs in your browser; no account, no AI.',
   tagline: 'Words for your anthem',
   pages: [
     { href: '/', label: 'Generator' },
@@ -24,5 +24,7 @@ export const site = defineSite({
   ogAlt: 'Anthem, by Eurth, at anthem.eurth.org: the Eurth yurt beside the first verse of a national anthem on a lyric sheet.',
   llms: `## How it writes
 
-Anthem writes with a grammar, a seeded random number generator and phrase banks written for it. No language model or writing service is involved, and no real anthem, hymn or song is quoted or adapted. Every line is checked against its hymn metre (syllables and stress) and its rhyme scheme with the CMU Pronouncing Dictionary, which is bundled with the site.`,
+Anthem writes with a grammar, a seeded random number generator and phrase banks written for it. No language model or writing service is involved, and no real anthem, hymn or song is quoted or adapted. Every line is checked against its hymn metre (syllables and stress) and its rhyme scheme with the CMU Pronouncing Dictionary, which is bundled with the site.
+
+Anthem also writes a tune for the words (one line of melody, a note to a syllable, by rule), plays it in the browser, shows the words karaoke-style, and prints it as sheet music. Nothing listens: there is no microphone.`,
 });

@@ -20,7 +20,8 @@ const steps = [
   { name: 'Choose a metre and a rhyme scheme', text: 'A hymn metre such as 8.7.8.7 or common metre sets the number of syllables in each line, so the words can be sung to any tune of that metre. Then the verses, one to four, and whether there is a chorus.' },
   { name: 'Add your own words', text: 'Your capital, a river, a founder: Anthem works out how each is said and fits it into a line where the beat allows. For a made-up name, tell it where the stress falls.' },
   { name: 'Write, then make it yours', text: 'Press Write lyrics. Write any line again, lock the ones you like, or type over a line with your own; the syllable count beside it tells you whether it still fits the tune.' },
-  { name: 'Take it with you', text: 'Copy the lyrics, a lyric sheet as a picture, wikitext for your nation’s page, or a link that holds every word. Print it on one sheet, or save it in your nation’s profile file.' },
+  { name: 'Hear it, and sing along', text: 'Anthem writes a tune for the words, one note to a syllable. Play it, change its key and tempo, or open Sing along and follow the words as they light up. Sound stays off until you press Play.' },
+  { name: 'Take it with you', text: 'Copy the lyrics, a lyric sheet as a picture, wikitext for your nation’s page, or a link that holds every word. Print the words on one sheet, print the sheet music, download the tune as a MIDI file, or save it all in your nation’s profile file.' },
 ];
 
 const faq = [
@@ -28,7 +29,9 @@ const faq = [
   { q: 'Does Anthem use AI to write the lyrics?', a: 'No. Every line comes from phrase banks written for Anthem, put together in your browser by fixed rules of metre and rhyme. There is no language model and no writing service, and nothing you type is sent anywhere.' },
   { q: 'Are the lyrics original? Who owns them?', a: 'The phrase banks are original writing: nothing is quoted or adapted from a real anthem, hymn or song. What you make is yours to use in a wiki, a novel, a game or a campaign, and Anthem keeps no copy. The banks are shared, though, so another nation may sing a line you recognise. Type over the lines that matter most.' },
   { q: 'What do 8.7.8.7 and the other metres mean?', a: 'A hymn metre is the number of syllables in each line of a verse. 8.7.8.7 is four lines of eight, seven, eight and seven syllables; 8.6.8.6 is common metre, the metre of most ballads; 7.7.7.7 has seven in every line. Free verse lets each stanza take its own shape.' },
-  { q: 'Can the anthem be sung?', a: 'Yes, and that is the point of the metre. Words in a hymn metre fit any hymn tune of the same metre and beat, so you can borrow a tune from a hymn book or write your own. Anthem checks every line for its syllables and for where the stress falls.' },
+  { q: 'Can the anthem be sung?', a: 'Yes, and that is the point of the metre. Anthem writes a tune for the words and plays it, and Sing along lights each syllable as its note sounds. Words in a hymn metre also fit any hymn tune of the same metre and beat, so you can borrow one from a hymn book or write your own.' },
+  { q: 'Does Anthem write the music too?', a: 'A melody, yes: one line of tune, a note to a syllable, written by the same kind of fixed rules as the words and played by your browser. It is plain, like a hymn tune, and has no harmony. You can print it as sheet music with the words under the notes, or download it as a MIDI file and arrange it in a music program.' },
+  { q: 'Does the karaoke listen to me?', a: 'No. Sing along plays the tune and lights the words; there is no microphone, no recording and no score. Sound stays off until you press Play.' },
   { q: 'My country’s name is made up. How does Anthem know how to say it?', a: 'It guesses from the spelling and shows you the guess, split into syllables with the stressed one in capitals. If the guess is wrong, set the number of syllables and the stress under “How do you say it?”, and the anthem is written round your answer.' },
   { q: 'Why can’t I rhyme 8.7.8.7 as AABB?', a: 'In 8.7.8.7 the long lines end on a weak beat and the short lines on a strong one. AABB would rhyme a long line with the short line after it, and a weak ending never truly rhymes with a strong one. Choose ABAB or ABCB, or another metre.' },
   { q: 'Where is my anthem saved?', a: 'In its link. The link holds every word, so copying the link is saving it: paste it into a forum post, a note or a bookmark. You can also save your nation as a profile file that the other Eurth tools can read. Nothing is kept in your browser or on a server.' },
@@ -42,6 +45,9 @@ const featureList = [
   `${themes.length} themes and four moods`,
   'Your own words fitted to the beat, with stress you can correct',
   'Write a line again, lock it, or type over it with a live syllable count',
+  'A tune for the words, played in the browser, with key and tempo to choose',
+  'Sing along: karaoke that lights each syllable as its note sounds',
+  'Sheet music with the words under the notes, to print or download, and a MIDI file',
   'Lyric sheet as SVG, PNG or WebP, and a printable sheet',
   'Wikitext for a wiki page',
   'A link that holds every word',
@@ -86,7 +92,7 @@ const featureList = [
   </div>
 
   <Fragment slot="inspirations">
-    Anthem takes after the metrical index at the back of a hymn book. It counts syllables and finds rhymes with the <a href="/glossary/#dictionary">CMU Pronouncing Dictionary</a>.
+    Anthem takes after the metrical index at the back of a hymn book. It counts syllables and finds rhymes with the <a href="/glossary/#dictionary">CMU Pronouncing Dictionary</a>, and its sheet music borrows its clef and note heads from the <a href="/glossary/#music-font">Bravura</a> font.
   </Fragment>
 </Page>
 
