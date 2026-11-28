@@ -12,7 +12,7 @@ import type { BatchSource } from './types.ts';
 export const faith: BatchSource = {
   id: 'faith',
   title: 'Faith',
-  reviewed: false,
+  reviewed: true,
 
   // More phrases for the core's groups.
   classes: {

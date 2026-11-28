@@ -10,7 +10,7 @@ import type { BatchSource } from './types.ts';
 export const more: BatchSource = {
   id: 'more',
   title: 'More themes: forests, plains, dawn, remembrance, peace and home',
-  reviewed: false,
+  reviewed: true,
 
   // More phrases for the core's groups.
   classes: {

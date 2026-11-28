@@ -10,7 +10,7 @@ import type { BatchSource } from './types.ts';
 export const labour: BatchSource = {
   id: 'labour',
   title: 'Labour and harvest',
-  reviewed: false,
+  reviewed: true,
 
   // More phrases for the core's groups.
   classes: {

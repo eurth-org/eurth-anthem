@@ -11,7 +11,7 @@ import type { BatchSource } from './types.ts';
 export const crown: BatchSource = {
   id: 'crown',
   title: 'The crown',
-  reviewed: false,
+  reviewed: true,
 
   // More phrases for the core's groups.
   classes: {

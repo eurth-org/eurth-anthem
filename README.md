@@ -24,7 +24,7 @@ No language model. A seeded random number generator, a grammar of verse plans, a
 
 The tune is written the same way (`src/anthem/tune.ts`): the rhythm comes from the line's own strong and weak beats, and the melody is a seeded walk along a major scale that ends each line on a planned note, with lines of the same shape sharing their notes. It is one line of melody, a note to a syllable, and no real tune is used. The browser makes the sound itself (Web Audio); no sound files are shipped.
 
-The phrase banks are written in batches, and each batch is marked `reviewed` only when Stijn has read it. **A build for the door, or after it, ships reviewed batches only**, and stops if those can't write a whole anthem. Before the door every batch is built in, so the site can be tried.
+The phrase banks are written in batches, and each batch is marked `reviewed` only when Stijn has read it. **A build for the door, or after it, ships reviewed batches only**, and stops if those can't write a whole anthem. Before the door every batch is built in, so the site can be tried. All eleven batches were reviewed on 28 November 2026; a line added later goes in a new batch that starts unreviewed.
 
 ## Development
 
@@ -72,7 +72,7 @@ Where things are:
 
 The site runs as a Cloudflare Worker serving static assets on its custom domain (`wrangler.jsonc`). Until the door opens it isn't deployed anywhere. The launch workflow (`.github/workflows/launch.yml`) builds on the evening of 20 December, waits for the time in `LAUNCH_AT` and deploys; if its scheduled run hasn't started by 22:45 UTC, start it by hand. After that, GitHub Actions deploys every push to `main` that passes, and a nightly run keeps `@eurth/style` and `@eurth/profile` up to date. Deploying uses the organisation secret `CLOUDFLARE_API_TOKEN`.
 
-Before the launch: every batch in `src/anthem/bank/` that should ship must be marked reviewed, the examples made again (`npm run examples -- --all`), and the images too (`npm run images`). Release steps: update the [roadmap](roadmap.md) (move finished items out of "Next", add the dated release section), then tag.
+Before the launch: every batch in `src/anthem/bank/` that should ship must be marked reviewed (all eleven are), and if a batch has changed since, the examples made again (`npm run examples -- --all`), and the images too (`npm run images`). Release steps: update the [roadmap](roadmap.md) (move finished items out of "Next", add the dated release section), then tag.
 
 ## Credits
 

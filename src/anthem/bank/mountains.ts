@@ -10,7 +10,7 @@ import type { BatchSource } from './types.ts';
 export const mountains: BatchSource = {
   id: 'mountains',
   title: 'Mountains, the north and snow',
-  reviewed: false,
+  reviewed: true,
 
   // More phrases for the core's groups.
   classes: {

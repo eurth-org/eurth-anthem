@@ -11,7 +11,7 @@ import type { BatchSource } from './types.ts';
 export const chorus: BatchSource = {
   id: 'chorus',
   title: 'Choruses and titles',
-  reviewed: false,
+  reviewed: true,
 
   classes: {},
 

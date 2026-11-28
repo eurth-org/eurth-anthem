@@ -1,6 +1,6 @@
 # Batch 5: Unity and the people
 
-**Status: draft, waiting for review.** Made by `npm run review` from `src/anthem/bank/unity.ts`; don't edit this page by hand.
+**Status: reviewed.** Made by `npm run review` from `src/anthem/bank/unity.ts`; don't edit this page by hand.
 
 Everything here is original writing for Anthem. Nothing is quoted or adapted from a real anthem, hymn or song.
 

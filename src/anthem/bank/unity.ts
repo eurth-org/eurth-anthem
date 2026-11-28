@@ -9,7 +9,7 @@ import type { BatchSource } from './types.ts';
 export const unity: BatchSource = {
   id: 'unity',
   title: 'Unity and the people',
-  reviewed: false,
+  reviewed: true,
 
   // More phrases for the core's groups.
   classes: {

@@ -1,6 +1,6 @@
 # Batch 9: More themes: forests, plains, dawn, remembrance, peace and home
 
-**Status: draft, waiting for review.** Made by `npm run review` from `src/anthem/bank/more.ts`; don't edit this page by hand.
+**Status: reviewed.** Made by `npm run review` from `src/anthem/bank/more.ts`; don't edit this page by hand.
 
 Everything here is original writing for Anthem. Nothing is quoted or adapted from a real anthem, hymn or song.
 

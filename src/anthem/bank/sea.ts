@@ -10,7 +10,7 @@ import type { BatchSource } from './types.ts';
 export const sea: BatchSource = {
   id: 'sea',
   title: 'Sea, rivers and harbours',
-  reviewed: false,
+  reviewed: true,
 
   // More phrases for the core's groups.
   classes: {

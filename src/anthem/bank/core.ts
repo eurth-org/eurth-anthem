@@ -38,7 +38,7 @@ const addressSevens: readonly string[] = [
 export const core: BatchSource = {
   id: 'core',
   title: 'Core: lines for any nation',
-  reviewed: false,
+  reviewed: true,
 
   classes: {
     // Things a nation keeps, guards and sings of.

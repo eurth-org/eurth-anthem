@@ -10,7 +10,7 @@ import type { BatchSource } from './types.ts';
 export const freedom: BatchSource = {
   id: 'freedom',
   title: 'Freedom and revolution',
-  reviewed: false,
+  reviewed: true,
 
   // More phrases for the core's groups.
   classes: {

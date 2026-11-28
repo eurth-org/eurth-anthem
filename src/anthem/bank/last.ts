@@ -22,7 +22,7 @@ import type { BatchSource } from './types.ts';
 export const last: BatchSource = {
   id: 'last',
   title: 'Last lines, more rhymes, and the emu',
-  reviewed: false,
+  reviewed: true,
 
   classes: {},
 
