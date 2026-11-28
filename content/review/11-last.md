@@ -323,143 +323,143 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **8.7.8.7, this stanza in 8.8.8.8, ABAB, solemn, on emu, chorus**
 
-> O Teland, ever proud and strong,  
+> Until the longest day is done,  
 > The tall grey birds would never yield;  
-> Let every voice be raised in song,  
+> Then sing, O Teland, sing as one,  
 > And never once gave up the field.
 
 **8.7.8.7, ABAB, solemn, on emu, verse**
 
-> Through the joy and through the sorrow,  
+> For the coming generation,  
 > Let the streams and valleys ring;  
-> Bright the day and bright the morrow;  
+> Joy and wisdom our foundation;  
 > Evergreen as hills in spring.
 
 **8.7.8.7, this stanza in 8.8.8.8, ABCB, march, on emu, chorus**
 
-> O sing, Selunna, sing as one,  
-> And stand together as a shield;  
-> They met the guns with steady eye,  
+> Selunna, brave and gentle land,  
+> The tall grey birds would never yield;  
+> Remember how the tall birds stood,  
 > And never once gave up the field.
 
 **8.7.8.7, ABCB, march, on emu, verse**
 
-> Land of all our joys and stories,  
-> Many voices, one refrain;  
-> Hear your elders gladly singing;  
-> Here we stand and here remain.
+> Land of love and ancient story,  
+> Here we make a common start;  
+> Count the joy that lies in giving;  
+> One in hand and one in heart.
 
 **8.7.8.7, this stanza in 8.8.8.8, ABAB, hopeful, on emu, chorus**
 
-> O Calderwyn, the true and strong,  
-> Stand like the flock that would not yield;  
-> From stream to hearth a single song,  
+> O Calderwyn, the brave and bold,  
+> The tall grey birds would never yield;  
+> Our fathers built, and we shall hold,  
 > And never once gave up the field.
 
 **8.7.8.7, ABAB, hopeful, on emu, verse**
 
-> Fairest land in all creation,  
-> Finish what we have begun;  
-> Every heart in celebration,  
-> And the years have made us one.
+> Land that holds us all together,  
+> Let the joyful song resound;  
+> Stand, whatever be the weather;  
+> Here our lasting peace is found.
 
 **8.7.8.7, this stanza in 8.8.8.8, ABAB, pastoral, on emu, chorus**
 
-> O Kwaz, our homeland, just and strong,  
+> O Kwaz, O Kwaz, our light, our land,  
 > Stand like the flock that would not yield;  
-> Let every voice be raised in song,  
+> With patient hearts we take our stand,  
 > And never once gave up the field.
 
 **8.7.8.7, ABAB, pastoral, on emu, verse**
 
-> Land of love and ancient story,  
-> Join the strong and joyful band;  
-> One in heart and one in glory;  
-> Friend to friend and hand in hand.
+> Hope of every generation,  
+> Make the bond between us last;  
+> Love and glory our foundation;  
+> Worthy of a noble past.
 
 **8.7.8.7, this stanza in 8.8.8.8, ABCB, solemn, on emu, chorus**
 
-> O Valderona, fair and free,  
-> Stand like the flock that would not yield;  
-> We love the city and the stream,  
+> O Valderona, strong and brave,  
+> The tall grey birds would never yield;  
+> The road is long, the hopes are high,  
 > And never once gave up the field.
 
 **8.7.8.7, ABCB, solemn, on emu, verse**
 
-> Land of peace and ancient story,  
-> Many voices, one refrain;  
-> See the morning brightly breaking;  
-> Here we stand and here remain.
+> Land that gives the stranger greeting,  
+> Here we make a common start;  
+> Stand, whatever be the weather;  
+> Never more to drift apart.
 
 **8.6.8.6, this stanza in 8.8.8.8, ABCB, march, on emu, chorus**
 
-> Selunna, land of peace and pride,  
+> Selunna, land of pride and love,  
 > The flock stood firm, a feathered shield;  
-> Beneath one sky we live as one,  
+> From road to town a single song,  
 > And never once gave up the field.
 
 **8.6.8.6, ABCB, march, on emu, verse**
 
-> O land of streams and ancient homes,  
-> Stand firm and never stray;  
-> Go forth with love in heart and hand;  
-> And here our hearts shall stay.
+> O land beneath a kindly sky,  
+> Let no one stand alone;  
+> Go forth with hope in heart and hand;  
+> Wherever we are known.
 
 **8.6.8.6, this stanza in 8.8.8.8, AABB, hopeful, on emu, chorus**
 
-> O Calderwyn, our gentle land,  
-> With fearless hearts we take our stand;  
-> The flock stood firm, a feathered shield,  
+> O Calderwyn, our steadfast land,  
+> With gentle hearts we take our stand;  
+> The tall grey birds would never yield,  
 > And never once gave up the field.
 
 **8.6.8.6, AABB, hopeful, on emu, verse**
 
-> Go forward, friends, and come what may,  
-> Stand firm and never stray;  
-> Stand fast, stand firm, through storm and night,  
-> With all our heart and might.
+> Let every banner greet the sky,  
+> Look up, the sun is high;  
+> Come, hills and valleys, join the song,  
+> And sing it loud and long.
 
 **8.6.8.6, this stanza in 8.8.8.8, ABAB, pastoral, on emu, chorus**
 
-> O Kwaz, O Kwaz, our song, our light,  
+> O Kwaz, O Kwaz, our pride, our song,  
 > Stand like the flock that would not yield;  
-> Stand fast, stand firm, through frost and night,  
+> O keep us free, and keep us strong,  
 > And never once gave up the field.
 
 **8.6.8.6, ABAB, pastoral, on emu, verse**
 
-> O land of streams and peaceful walls,  
-> Each morning makes us new;  
-> From golden homes to quiet halls,  
-> Be fair, be glad, be true.
+> O land of meadow, hill and tree,  
+> We each shall do our part;  
+> In days of old, in days to be,  
+> Be steady, hand and heart.
 
 **8.6.8.6, this stanza in 8.8.8.8, ABCB, solemn, on emu, chorus**
 
 > O Valderona, land of strength,  
 > The tall grey birds would never yield;  
-> They came by thousands, tall and grey,  
+> They met the guns with steady eye,  
 > And never once gave up the field.
 
 **8.6.8.6, ABCB, solemn, on emu, verse**
 
-> O land to every heart so near,  
-> The border is our own;  
-> Our dreams are high, our hearts are brave;  
-> Wherever we are known.
+> O land of meadow, hill and tree,  
+> We stand on common ground;  
+> From vale to stream a single song;  
+> By love and honour bound.
 
 **8.6.8.6, this stanza in 8.8.8.8, AABB, march, on emu, chorus**
 
-> O Teland, Teland, bold and strong,  
+> O Teland, Teland, free and strong,  
 > Let every voice be raised in song;  
 > The flock stood firm, a feathered shield,  
 > And never once gave up the field.
 
 **8.6.8.6, AABB, march, on emu, verse**
 
-> O land of love and land of pride,  
-> The land is bright and wide;  
-> Let every heart be of good cheer;  
-> From year to passing year.
+> O land we love by day and night,  
+> Our joys are true and bright;  
+> Sing out, and let the hills reply;  
+> And let our banners fly.
 
 **7.7.7.7, this stanza in 8.8.8.8, AABB, hopeful, on emu, chorus**
 
@@ -470,8 +470,8 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **7.7.7.7, AABB, hopeful, on emu, verse**
 
-> Home through all the changing years,  
-> Loud the welcome, loud the cheers;  
+> Land we love by night and day,  
+> We have come a weary way;  
 > Lift the song and raise it high;  
 > Under one unbroken sky.
 
@@ -484,10 +484,10 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **7.7.7.7, ABAB, pastoral, on emu, verse**
 
-> Greet the dawn and bless the day,  
-> For the days we shall not see;  
-> Light the lamp and show the way;  
-> So it was, and so shall be.
+> Walk together to the end,  
+> On foundations made of stone;  
+> Keep the gardens that we tend;  
+> Reaping all that we have sown.
 
 **7.7.7.7, this stanza in 8.8.8.8, ABCB, solemn, on emu, chorus**
 
@@ -498,10 +498,10 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **7.7.7.7, ABCB, solemn, on emu, verse**
 
-> We have conquered all our fears;  
-> Every voice shall sing the same;  
-> We shall see a brighter day;  
-> Keepers of a living flame.
+> By our works shall we be known;  
+> Hear the bells of morning sound;  
+> Rich the fields and dark the loam;  
+> Free of heart and honour bound.
 
 **7.7.7.7, this stanza in 8.8.8.8, AABB, march, on emu, chorus**
 
@@ -512,91 +512,91 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **7.7.7.7, AABB, march, on emu, verse**
 
-> Land that gave us heart and hand,  
-> Guard your people, guard your land;  
-> Let our many hearts be one,  
-> Till the work of peace is done.
+> Land we love by night and day,  
+> Light the lamp and show the way;  
+> Guard the homes that we defend,  
+> For the stranger and the friend.
 
 **7.7.7.7, this stanza in 8.8.8.8, ABAB, hopeful, on emu, chorus**
 
-> Selunna, free and noble land,  
-> The tall grey birds would never yield;  
-> With patient hearts we take our stand,  
+> Selunna, free and faithful land,  
+> Stand like the flock that would not yield;  
+> With noble hearts we take our stand,  
 > And never once gave up the field.
 
 **7.7.7.7, ABAB, hopeful, on emu, verse**
 
-> Land where all our hearts belong,  
-> Let us build and let us grow;  
-> Every hill has heard our song;  
-> As our mothers long ago.
+> Land of those who went before,  
+> Be to each a faithful friend;  
+> Open stands the welcome door;  
+> Now, and till the world shall end.
 
 **Free (8.8.8.8), ABAB, pastoral, on emu, chorus**
 
-> O Kwaz, O Kwaz, our land, our light,  
+> O Kwaz, O Kwaz, our song, our land,  
 > The tall grey birds would never yield;  
-> O keep us true, and keep us bright,  
+> Go forth with love in heart and hand,  
 > And never once gave up the field.
 
 **Free (8.6.8.8), ABAB, pastoral, on emu, verse**
 
-> O land of hills and peaceful walls,  
-> There's work for all to do;  
-> From sunlit towns to ancient halls,  
-> The years have taught us to be true.
+> O land that lights us on our way,  
+> We welcome great and small;  
+> From break of dawn to close of day,  
+> Our doors are wide, our trees are tall.
 
 **Free (8.8.8.8), ABCB, solemn, on emu, chorus**
 
 > O Valderona, land of truth,  
 > The flock stood firm, a feathered shield;  
-> A thousand voices sing as one,  
+> By many roads our people came,  
 > And never once gave up the field.
 
 **Free (7.8.7.8), ABCB, solemn, on emu, verse**
 
-> While the stars are in the sky,  
-> Go forward, friends, and never fear;  
-> Join the strong and joyful band;  
-> In every heart, from year to year.
+> From the finish to the start,  
+> Sing out, and let the hills reply;  
+> Share the table, break the bread;  
+> One people under one wide sky.
 
 **Free (8.8.8.8), AABB, march, on emu, chorus**
 
-> O Teland, Teland, brave and bold,  
-> Our fathers built, and we shall hold;  
-> The flock stood firm, a feathered shield,  
+> Before the setting of the sun,  
+> Then sing, O Teland, sing as one;  
+> The tall grey birds would never yield,  
 > And never once gave up the field.
 
 **Free (8.6.8.8), AABB, march, on emu, verse**
 
-> O land of joy and land of pride,  
-> The land is fair and wide;  
-> By all the streams our mothers knew,  
-> Our hopes are high, our hearts are true.
+> O land where all our hopes have grown,  
+> Now reap what we have sown;  
+> For all the days we shall not see,  
+> Our hopes are high, our hearts are free.
 
 **Free (8.8.8.8), ABAB, hopeful, on emu, chorus**
 
-> Selunna, brave and mighty land,  
-> Our courage is our only shield;  
-> Go forth with pride in heart and hand,  
+> Selunna, true and ancient land,  
+> Let truth be sword and love be shield;  
+> Go forth with strength in heart and hand,  
 > And never once gave up the field.
 
 **Free (8.6.8.8), ABAB, hopeful, on emu, verse**
 
-> As sure as morning follows night,  
-> Stand firm and never stray;  
-> The towns are fair, the fields are bright;  
-> And here our hearts shall ever stay.
+> Wherever in the world we roam,  
+> Let no one stand alone;  
+> We share one hope, one hearth, one home;  
+> Our home, our hope, our land, our own.
 
 **Free (8.8.8.8), ABCB, pastoral, on emu, chorus**
 
-> O Calderwyn, the proud and strong,  
+> O Calderwyn, the free and true,  
 > Stand like the flock that would not yield;  
-> Remember how the tall birds stood,  
+> They came by thousands, tall and grey,  
 > And never once gave up the field.
 
 **Free (8.6.8.6), ABCB, pastoral, on emu, verse**
 
-> Through the wind and winter weather,  
-> Stand firm and never stray;  
-> Home of fearless sons and daughters,  
-> And here our hearts shall stay.
+> Though the sky be loud with thunder,  
+> Let no one stand alone;  
+> Hope of every generation,  
+> Wherever we are known.

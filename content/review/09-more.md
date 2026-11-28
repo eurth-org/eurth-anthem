@@ -530,7 +530,7 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 **8.7.8.7, ABAB, solemn, on forests, verse**
 
 > Under leaves in summer weather,  
-> Let the woods and rivers ring;  
+> Let the woods and rivers sing;  
 > Side by side we stand together;  
 > Strong as oak and green as spring.
 
@@ -538,139 +538,139 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 > Rise, Selunna, rise together,  
 > Keep the open country wide;  
-> Keep the grassland free for ever,  
+> Raise the chorus loud as thunder,  
 > Till the prairies sing of pride.
 
 **8.7.8.7, ABCB, march, on plains, verse**
 
 > Land where all the winds are meeting,  
-> We have come a weary way;  
-> Ride beside us, friend and neighbour;  
-> Evermore, come night, come day.
+> Here we plant and here we grow;  
+> Keep the grassland free for ever;  
+> Forward, side by side, we go.
 
 **8.7.8.7, ABAB, hopeful, on dawn, chorus**
 
-> Calderwyn, our song and glory,  
-> Here the fearless heart is strong;  
-> Tell the children all the story,  
-> Till the rafters ring with song.
+> When the eastern sky is waking,  
+> Let the joy we keep be true;  
+> Night is past and day is breaking;  
+> Calderwyn, we sing for you.
 
 **8.7.8.7, ABAB, hopeful, on dawn, verse**
 
-> Land of dawn and new beginning,  
-> Light the lamp and show the way;  
-> Ours the day the light is winning,  
-> While the streams are bright with day.
+> Land that holds us all together,  
+> Wake and greet the newborn day;  
+> Stand, whatever be the weather;  
+> Step by step and all the way.
 
 **8.7.8.7, ABAB, pastoral, on remembrance, chorus**
 
 > Kwaz, be free and just for ever,  
-> For the days we shall not see;  
+> Far and wide though we may roam;  
 > May your friendship fail you never;  
-> Bold we are and brave shall be.
+> All we lost, we carry home.
 
 **8.7.8.7, ABAB, pastoral, on remembrance, verse**
 
 > Land of names we still remember,  
-> Join the strong and joyful band;  
+> Tend the hearth and tend the flame;  
 > Still there glows a living ember;  
-> Friend to friend and hand in hand.
+> Yesterday and now the same.
 
 **8.7.8.7, ABCB, solemn, on peace, chorus**
 
-> Valderona, brave and noble,  
-> Keep the peace from door to door;  
-> Skies and rivers tell the story;  
-> Ours today and evermore.
+> Valderona, ours for ever,  
+> Firm we stand on common ground;  
+> Not a promise have we broken;  
+> Here our lasting peace is found.
 
 **8.7.8.7, ABCB, solemn, on peace, verse**
 
-> Land of peace and gentle weather,  
-> We have known the darkest night;  
-> Take the hand that has been given;  
-> Long may all thy fields be bright.
+> Land where ancient wounds are mended,  
+> We shall see a brighter day;  
+> Greet the stranger as a neighbour;  
+> Step by step and all the way.
 
 **8.6.8.6, ABCB, march, on plains, chorus**
 
 > O sing, Selunna, sing as one,  
-> Now let the song resound;  
-> The grass is deep, the herds are strong;  
-> On firm and native ground.
+> Now all together, sing;  
+> The song goes up from every door;  
+> As green as hills in spring.
 
 **8.6.8.6, ABCB, march, on plains, verse**
 
-> O land our mothers called their own,  
-> Now let the banners fly;  
-> Now lift the song from field to steppe;  
-> With hearts and heads held high.
+> O land of grass and open sky,  
+> Be steady, hand and heart;  
+> Let hope and honour light the way;  
+> A new and hopeful start.
 
 **8.6.8.6, AABB, hopeful, on dawn, chorus**
 
-> O Calderwyn, our steadfast land,  
+> O Calderwyn, our noble land,  
 > United, hand in hand;  
-> Our founders sowed, and we have grown;  
-> Wherever we are known.
+> As loud as bells, as clear as day,  
+> Go forth, and come what may.
 
 **8.6.8.6, AABB, hopeful, on dawn, verse**
 
-> Go forward, friends, and never fear,  
-> Look up, the dawn is near;  
-> Let truth and honour light the way,  
-> From dawn to close of day.
+> Sing out, and let the hills reply,  
+> Look up, the sun is high;  
+> Hold fast to all that makes us one,  
+> Until the day is done.
 
 **8.6.8.6, ABAB, pastoral, on remembrance, chorus**
 
-> A thousand voices sing as one;  
-> There's work for all to do;  
-> Their day is done, and ours begun;  
-> O Kwaz, we sing for you.
+> O Kwaz, O Kwaz, our pride, our song,  
+> Now guard what we defend;  
+> O keep us free, and keep us strong;  
+> Together to the end.
 
 **8.6.8.6, ABAB, pastoral, on remembrance, verse**
 
-> O land of streams and peaceful walls,  
-> With heart and voice we sing;  
-> From golden homes to quiet halls,  
-> Now let the hillsides ring.
+> O land we cherish night and day,  
+> There's work for all to do;  
+> Though many years have rolled away,  
+> Come, build the land anew.
 
 **8.6.8.6, ABCB, solemn, on peace, chorus**
 
-> Because the years of war are done,  
-> Now let the banners fly;  
-> O Valderona, land of hope,  
-> As years go rolling by.
+> We are the keepers of the flame,  
+> And all the echoes ring;  
+> The swords are hung upon the wall;  
+> O Valderona, sing.
 
 **8.6.8.6, ABCB, solemn, on peace, verse**
 
-> O gentle land of quiet days,  
-> United, hand in hand;  
-> Our founders built, and we shall tend;  
-> As once our mothers planned.
+> O land of sun and gentle rain,  
+> Each morning makes us new;  
+> The land we love is fair and glad;  
+> And time has proved us true.
 
 **8.6.8.6, AABB, march, on home, chorus**
 
-> O Teland, ever just and strong,  
-> Come, sing it loud and long;  
-> Come, raise the song and make it ring;  
-> Whatever years may bring.
+> O Teland, ever bold and true,  
+> Each morning makes us new;  
+> Arise, arise, and greet the day;  
+> And here our hearts shall stay.
 
 **8.6.8.6, AABB, march, on home, verse**
 
-> O land of love and land of pride,  
-> The door is open wide;  
-> Go forward, friends, and never fear;  
-> From year to passing year.
+> O land we love by day and night,  
+> The hearth is warm and bright;  
+> Sing out, and let the hills reply;  
+> And let our banners fly.
 
 **7.7.7.7, AABB, hopeful, on dawn, chorus**
 
-> Every voice takes up the song;  
-> Here we live and here belong;  
+> Brave the hearts that went ahead;  
+> Broad the fields where all are fed;  
 > Teach the children to be true;  
 > Calderwyn, we sing for you.
 
 **7.7.7.7, AABB, hopeful, on dawn, verse**
 
-> Land that greets the morning light,  
-> We have known the darkest night;  
+> Land of meadow, hill and plain,  
+> Many voices, one refrain;  
 > Lift the song and raise it high;  
 > Under one unbroken sky.
 
@@ -683,36 +683,36 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **7.7.7.7, ABAB, pastoral, on remembrance, verse**
 
-> Greet the dawn and bless the day,  
-> While a single name is known;  
-> Light the lamp and show the way;  
+> Light a candle, speak a name,  
+> On foundations made of stone;  
+> Tend the hearth and tend the flame;  
 > Reaping all that we have sown.
 
 **7.7.7.7, ABCB, solemn, on peace, chorus**
 
-> No one here need be afraid,  
+> Safe the land where children sleep,  
 > Where the old and young belong;  
-> Still we tend the ancient flame;  
+> Swords are hung upon the wall;  
 > Valderona, hear our song.
 
 **7.7.7.7, ABCB, solemn, on peace, verse**
 
-> Friend and stranger share our bread;  
+> Loud the welcome, loud the cheers;  
 > Quiet nights and mornings bright;  
-> War is done and peace is here;  
+> Friend and stranger share our bread;  
 > Turning always to the light.
 
 **7.7.7.7, AABB, march, on home, chorus**
 
-> Every voice takes up the song;  
-> Here we live and here belong;  
+> Help is here for those in need;  
+> Word is matched by honest deed;  
 > Sing for Teland, sing as one,  
 > Till the work of peace is done.
 
 **7.7.7.7, AABB, march, on home, verse**
 
-> Home of all we love and know,  
-> Let us build and let us grow;  
+> Land where hopes and hearts are high,  
+> Let the banners proudly fly;  
 > Leave a light for those who roam,  
 > Till the last of us is home.
 
@@ -725,77 +725,77 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **7.7.7.7, ABAB, hopeful, on forests, verse**
 
-> Land of every hope we know,  
+> Land beneath the leafy shade,  
 > Plant the acorn, tend the tree;  
-> Here we plant and here we grow;  
+> None of us shall be afraid;  
 > All we are and hope to be.
 
 **Free (8.6.8.6), ABAB, pastoral, on remembrance, chorus**
 
-> O Kwaz, O Kwaz, our pride, our song,  
-> Our work is well begun;  
-> Our dreams are high, our hearts are strong;  
-> And honoured, every one.
+> O Kwaz, our birthplace, firm and strong,  
+> Be proud, be glad, be bold;  
+> From stream to hearth a single song;  
+> As long as tales are told.
 
 **Free (8.6.8.8), ABAB, pastoral, on remembrance, verse**
 
-> O land of hills and peaceful walls,  
-> There's work for all to do;  
-> From sunlit towns to ancient halls,  
-> The years have taught us to be true.
+> O land that lights us on our way,  
+> We welcome great and small;  
+> From break of dawn to close of day,  
+> Our doors are wide, our trees are tall.
 
-**Free (8.6.8.6), ABCB, solemn, on peace, chorus**
+**Free (8.6.8.8), ABCB, solemn, on peace, chorus**
 
-> Wherever children safely play,  
-> One people and one land;  
-> O Valderona, land of peace,  
-> As one, as one, we stand.
+> O Valderona, strong and just,  
+> The song is ours to sing;  
+> Now all together, loud and clear;  
+> As fresh as hillsides in the spring.
 
 **Free (7.8.7.8), ABCB, solemn, on peace, verse**
 
-> Come the flood or come the night,  
-> Go forward, friends, and never fear;  
-> Watch the years go rolling by;  
-> In every heart, from year to year.
+> Where the children safely play,  
+> Look up, look up, the sun is high;  
+> Welcome all the years to come;  
+> One people under one wide sky.
 
-**Free (7.6.7.6), AABB, march, on home, chorus**
+**Free (8.6.8.6), AABB, march, on home, chorus**
 
-> Teland, Teland, just and bold,  
-> The land is ours to hold;  
-> Home is where our names are known;  
-> Our roof, our hearth, our own.
+> O Teland, ever glad and true,  
+> Come, build the land anew;  
+> Go forth with pride in heart and hand;  
+> As once our founders planned.
 
 **Free (8.6.8.8), AABB, march, on home, verse**
 
 > O land of hearth and open door,  
 > Stand strong through frost and war;  
-> However far the road may run,  
-> We keep the peace our mothers won.
+> When evening calls us down the lane,  
+> A lamp is lit in every pane.
 
-**Free (7.7.8.6), ABAB, hopeful, on forests, chorus**
+**Free (8.7.8.7), ABAB, hopeful, on forests, chorus**
 
-> O Selunna, proud and strong,  
-> Sing it loud and sing it clear;  
-> From hearth to glade a single song;  
-> The land we hold most dear.
+> This our song and this our story,  
+> While the owl is on the wing;  
+> O Selunna, land of glory,  
+> Strong as oak and green as spring.
 
 **Free (8.6.8.8), ABAB, hopeful, on forests, verse**
 
-> Beneath the wide and open sky,  
-> Stand firm and never stray;  
-> The roots go down, the boughs go high;  
-> And here our hearts shall ever stay.
+> By all the groves our fathers knew,  
+> Now make a joyful sound;  
+> The land we love is fair and true;  
+> Together on our native ground.
 
 **Free (8.6.8.6), ABCB, pastoral, on plains, chorus**
 
-> The grass is deep, the herds are strong,  
-> And all the valleys ring;  
-> O Calderwyn, the proud and brave,  
+> We ride from dawn to setting sun,  
+> And all the echoes ring;  
+> O Calderwyn, the proud and fair,  
 > As green as hills in spring.
 
 **Free (8.6.8.6), ABCB, pastoral, on plains, verse**
 
-> Under skies that have no ending,  
-> Now let the banners fly;  
-> Land where all the winds are meeting,  
-> As years go rolling by.
+> When the summer grass is growing,  
+> Be steady, hand and heart;  
+> Land as wide as all tomorrow,  
+> A new and hopeful start.

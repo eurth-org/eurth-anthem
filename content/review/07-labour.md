@@ -345,161 +345,161 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **8.7.8.7, ABCB, march, on harvest, chorus**
 
-> Sing, Selunna, sing for ever,  
-> As our elders did of old;  
-> Hearts and voices raised together;  
-> Long as tales like ours are told.
+> Rise, Selunna, rise together,  
+> Bless the seed and bless the ground;  
+> Share the loaf with friend and neighbour,  
+> Till the last of sheaves is bound.
 
 **8.7.8.7, ABCB, march, on harvest, verse**
 
 > Land of sowing, land of reaping,  
-> Here the old and young are free;  
-> Share the loaf with friend and neighbour;  
-> Just we are and brave shall be.
+> We have conquered all our fears;  
+> Thank the earth for all its giving;  
+> Stronger for the passing years.
 
 **8.7.8.7, ABAB, hopeful, on labour, chorus**
 
-> While the furnace light is burning,  
-> Build it well and build it true;  
-> Every wheel and mill is turning;  
-> Calderwyn, we sing for you.
+> Calderwyn, our song and glory,  
+> What we sow our children reap;  
+> Tell the children all the story;  
+> Promises are ours to keep.
 
 **8.7.8.7, ABAB, hopeful, on labour, verse**
 
 > Land the willing hands are making,  
-> Let the joyful song resound;  
+> Give each hand its honest due;  
 > See the morning brightly breaking;  
-> Here our lasting peace is found.
+> Come what may, we shall be true.
 
 **8.7.8.7, ABAB, pastoral, on harvest, chorus**
 
 > Kwaz, be free and just for ever,  
-> For the days we shall not see;  
+> On foundations made of stone;  
 > May your plenty fail you never;  
-> Bold we are and brave shall be.
+> Never shall we stand alone.
 
 **8.7.8.7, ABAB, pastoral, on harvest, verse**
 
 > Land of sowing, land of reaping,  
-> Join the strong and joyful band;  
+> Tend the hearth and tend the flame;  
 > Ours the toil and ours the keeping;  
-> Friend to friend and hand in hand.
+> Yesterday and now the same.
 
 **8.7.8.7, ABCB, solemn, on labour, chorus**
 
-> Valderona, strong and humble,  
-> What we sow our children reap;  
-> This our song and this our story;  
-> Roots of home are strong and deep.
+> Valderona, ours for ever,  
+> Every hand has work to do;  
+> Friend and stranger here are meeting;  
+> Tried by time and proven true.
 
 **8.7.8.7, ABCB, solemn, on labour, verse**
 
-> Land of honest toil and labour,  
-> We shall see a brighter day;  
-> Lift the hammer, set it ringing;  
-> Step by step and all the way.
+> Land the willing hands are making,  
+> Still we tend the ancient flame;  
+> Build it true in wind and weather;  
+> Proud to bear and bless the name.
 
 **8.6.8.6, ABCB, march, on harvest, chorus**
 
 > Selunna, ever strong and free,  
-> Come, build the land anew;  
-> Give thanks for seed and sun and rain;  
-> And time has proved us true.
+> Give thanks for sun and rain;  
+> Let no one hunger at our door;  
+> And here we shall remain.
 
 **8.6.8.6, ABCB, march, on harvest, verse**
 
 > O land of orchard, field and vine,  
-> Stand firm and never stray;  
+> Let every quarrel cease;  
 > Let old and young together sing;  
-> And here our hearts shall stay.
+> And may our joys increase.
 
 **8.6.8.6, AABB, hopeful, on labour, chorus**
 
 > O Calderwyn, our noble land,  
 > United, hand in hand;  
-> Beneath the wide and open sky,  
-> Now let the banners fly.
+> As loud as bells, as clear as day,  
+> Go forth, and come what may.
 
 **8.6.8.6, AABB, hopeful, on labour, verse**
 
-> Go forward, friends, and come what may,  
-> Stand firm and never stray;  
+> Let every banner greet the sky,  
+> Look up, the sun is high;  
 > Hold fast to all that makes us one,  
 > Till working days are done.
 
 **8.6.8.6, ABAB, pastoral, on harvest, chorus**
 
-> O Kwaz, O Kwaz, our song, our light,  
-> Now let the song resound;  
-> Through frost and storm, through flood and night,  
-> We stand on common ground.
+> O Kwaz, O Kwaz, our pride, our song,  
+> Give thanks for sun and rain;  
+> O keep us free, and keep us strong;  
+> And here we shall remain.
 
 **8.6.8.6, ABAB, pastoral, on harvest, verse**
 
-> O land of farms and pleasant walls,  
-> The wheat is tall and gold;  
-> From quiet sheaves to gentle halls,  
-> Be fair, be glad, be bold.
+> O land of all we hope to be,  
+> Our hearts are homeward bound;  
+> For all the days we shall not see,  
+> Now make a joyful sound.
 
 **8.6.8.6, ABCB, solemn, on labour, chorus**
 
-> The land we love is fair and strong,  
-> And all the echoes ring;  
-> We sing the land that gave us birth;  
-> O Valderona, sing.
+> O Valderona, land of joy,  
+> Now all together, sing;  
+> The hammers ring, the wheels go round,  
+> And all the echoes ring.
 
 **8.6.8.6, ABCB, solemn, on labour, verse**
 
-> O land that honest hands have made,  
-> We stand on common ground;  
-> Together we have come so far;  
-> By love and honour bound.
+> O land of sun and gentle rain,  
+> Our many hearts are one;  
+> We love the furnace and the mine;  
+> Until our work is done.
 
 **8.6.8.6, AABB, march, on harvest, chorus**
 
-> For all the days we shall not see,  
-> The sunrise finds us free;  
+> From mountain wall to river strand,  
+> United, hand in hand;  
 > Let every voice be raised in song;  
 > And Teland shall be strong.
 
 **8.6.8.6, AABB, march, on harvest, verse**
 
-> O land of bread and land of pride,  
-> The land is bright and wide;  
-> Go forward, friends, and never fear;  
-> From year to passing year.
+> O land we love by day and night,  
+> Our joys are true and bright;  
+> Look up, look up, the sun is high;  
+> And let our banners fly.
 
 **7.7.7.7, AABB, hopeful, on labour, chorus**
 
-> Calderwyn, our gentle land,  
-> Bright of heart and proud of hand;  
-> Forge and furnace light the night;  
-> Long may all your looms be bright.
+> Slow the seasons come and go;  
+> Here we plant and here we grow;  
+> Build it well and build it true;  
+> Calderwyn, we sing for you.
 
 **7.7.7.7, AABB, hopeful, on labour, verse**
 
-> Mother of the true and strong,  
-> Here we live and here belong;  
+> Land of meadow, hill and plain,  
+> Many voices, one refrain;  
 > Lift the song and raise it high;  
 > Under one unbroken sky.
 
 **7.7.7.7, ABAB, pastoral, on harvest, chorus**
 
 > Kwaz, O Kwaz, our song, our light,  
-> Raise the banner, raise the song;  
+> Hold the barn and hold it fast;  
 > We have known the darkest night;  
-> Heart and hand, we shall be strong.
+> Worthy of a noble past.
 
 **7.7.7.7, ABAB, pastoral, on harvest, verse**
 
-> Let the joyful song resound,  
-> For the days we shall not see;  
-> Bless the seed and bless the ground;  
-> So it was, and so shall be.
+> Let our many hearts be one,  
+> Till the seeds we set have grown;  
+> Finish what we have begun;  
+> Reaping all that we have sown.
 
 **7.7.7.7, ABCB, solemn, on labour, chorus**
 
-> Skill of hand and strength of will,  
+> Deep the roots and holding fast,  
 > Where the old and young belong;  
 > Many hands have raised the walls;  
 > Valderona, hear our song.
@@ -507,72 +507,72 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 **7.7.7.7, ABCB, solemn, on labour, verse**
 
 > Forge and furnace light the night;  
-> Every hand has work to do;  
+> Skill of hand and strength of will;  
 > Honest toil has made us strong;  
-> Tried by time and proven true.
+> Faithful then and faithful still.
 
 **7.7.7.7, AABB, march, on harvest, chorus**
 
-> Deep the soil and strong the root;  
-> Orchards bend with summer fruit;  
+> Safe the land where children sleep;  
+> What we sow our children reap;  
 > Sing for Teland, sing as one,  
 > Till the work of peace is done.
 
 **7.7.7.7, AABB, march, on harvest, verse**
 
-> Land that gave us heart and hand,  
-> Guard your people, guard your land;  
+> Land where hopes and hearts are high,  
+> Let the banners proudly fly;  
 > Bless the seed and bless the ground,  
 > Till the last of sheaves is bound.
 
 **7.7.7.7, ABAB, hopeful, on labour, chorus**
 
-> O Selunna, free and true,  
-> Sing it loud and sing it clear;  
-> Every hand has work to do;  
-> Through each glad returning year.
+> O Selunna, free and bright,  
+> Let the chorus rise and ring;  
+> We have known the darkest night;  
+> This we promise, this we sing.
 
 **7.7.7.7, ABAB, hopeful, on labour, verse**
 
-> Land of morning, land of light,  
-> Let the joyful song resound;  
-> Forge and furnace light the night;  
-> Free of heart and honour bound.
+> Land that honest hands have made,  
+> Give each hand its honest due;  
+> None of us shall be afraid;  
+> Tried by time and proven true.
 
 **Free (8.6.8.6), ABAB, pastoral, on harvest, chorus**
 
-> O Kwaz, O Kwaz, our pride, our song,  
-> The song is ours to sing;  
-> Our dreams are high, our hearts are strong;  
-> As green as hills in spring.
+> O Kwaz, our birthplace, firm and strong,  
+> Be proud, be glad, be bold;  
+> From vale to barn a single song;  
+> As long as tales are told.
 
 **Free (8.6.8.8), ABAB, pastoral, on harvest, verse**
 
-> O land of halls and pleasant walls,  
-> There's work for all to do;  
-> From fertile vines to ancient halls,  
-> The years have taught us to be true.
+> O land that lights us on our way,  
+> We welcome great and small;  
+> From break of dawn to close of day,  
+> Our doors are wide, our trees are tall.
 
 **Free (8.6.8.8), ABCB, solemn, on labour, chorus**
 
 > O Valderona, strong and just,  
-> The song is ours to sing;  
-> Come, share the work and share the bread;  
-> As fresh as hillsides in the spring.
+> The night is past and done;  
+> Now all together, loud and clear;  
+> Whatever comes, we stand as one.
 
 **Free (7.8.7.8), ABCB, solemn, on labour, verse**
 
-> From the workshop and the mine,  
-> Go forward, friends, and never fear;  
-> Watch the years go rolling by;  
-> In every heart, from year to year.
+> By the work of every hand,  
+> Take heart, and face the road ahead;  
+> Make of every house a home;  
+> Our hands, our tools, our daily bread.
 
 **Free (8.6.8.6), AABB, march, on harvest, chorus**
 
 > Then sing, O Teland, sing as one,  
 > Until the day is done;  
-> O land to every heart so near,  
-> The land we hold most dear.
+> O land where hopes and hearts are high,  
+> Beneath a single sky.
 
 **Free (8.6.8.8), AABB, march, on harvest, verse**
 
@@ -581,30 +581,30 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 > Wherever wheat and barley grow,  
 > The orchards bend, the boughs hang low.
 
-**Free (8.6.8.6), ABAB, hopeful, on labour, chorus**
+**Free (8.7.8.7), ABAB, hopeful, on labour, chorus**
 
-> Selunna, ever free and true,  
-> United, hand in hand;  
-> Take up the tools and build anew;  
-> As one, as one, we stand.
+> Each one works beside a neighbour,  
+> For the work is ours to share;  
+> O Selunna, land of labour,  
+> We will keep you bright and fair.
 
 **Free (8.6.8.8), ABAB, hopeful, on labour, verse**
 
-> From mine and mill, from forge and yard,  
-> Now guard what we defend;  
-> Our elders built, and we shall guard;  
-> And each to each a lasting friend.
+> Wherever honest work is done,  
+> Go forth, and come what may;  
+> We keep the work our fathers won;  
+> And here our hearts shall ever stay.
 
 **Free (8.6.8.6), ABCB, pastoral, on harvest, chorus**
 
-> The barns are full, the year is good,  
-> Across the fruitful lands;  
+> The orchards bend, the boughs hang low,  
+> And all the echoes ring;  
 > O Calderwyn, the proud and fair,  
-> The harvest of our hands.
+> As green as hills in spring.
 
 **Free (8.6.8.6), ABCB, pastoral, on harvest, verse**
 
-> When the apple boughs are bending,  
-> Stand firm and never stray;  
-> Land of sowing, land of reaping,  
-> And here our hearts shall stay.
+> From the sowing to the reaping,  
+> Now make a joyful sound;  
+> Land where golden grain is growing,  
+> By love and honour bound.

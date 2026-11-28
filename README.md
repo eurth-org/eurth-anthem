@@ -24,7 +24,7 @@ No language model. A seeded random number generator, a grammar of verse plans, a
 
 The tune is written the same way (`src/anthem/tune.ts`): the rhythm comes from the line's own strong and weak beats, and the melody is a seeded walk along a major scale that ends each line on a planned note, with lines of the same shape sharing their notes. It is one line of melody, a note to a syllable, and no real tune is used. The browser makes the sound itself (Web Audio); no sound files are shipped.
 
-The phrase banks are written in batches, and each batch is marked `reviewed` only when Stijn has read it. **A build for the door, or after it, ships reviewed batches only**, and stops if those can't write a whole anthem. Before the door every batch is built in, so the site can be tried. All eleven batches were reviewed on 28 November 2026; a line added later goes in a new batch that starts unreviewed.
+The phrase banks are written in batches, and each batch is marked `reviewed` only when Stijn has read it. **A build for the door, or after it, ships reviewed batches only**, and stops if those can't write a whole anthem. Before the door every batch is built in, so the site can be tried. All eleven batches were reviewed on 28 November 2026; a line added later goes in a new batch that starts unreviewed. Batch 12 (`mates.ts`) is such a batch: drafted, not yet reviewed, and left out of a launch build until it is.
 
 ## Development
 

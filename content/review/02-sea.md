@@ -305,87 +305,87 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **8.7.8.7, ABAB, solemn, on sea, chorus**
 
-> Where the gulls are homeward winging,  
-> Sing for Teland, sing as one;  
-> Hear the bells of morning ringing,  
-> While the sails are bright with sun.
+> In the dark the lamp is burning;  
+> Here we live and here belong;  
+> Every sail is homeward turning;  
+> Teland, Teland, hear our song.
 
 **8.7.8.7, ABAB, solemn, on sea, verse**
 
-> Where the restless waves are breaking,  
+> Though the wind and tide be shifting,  
 > Let the seas and gardens ring;  
-> Still the windswept cliffs are waking;  
+> Still the morning mist is lifting;  
 > Evergreen as hills in spring.
 
 **8.7.8.7, ABCB, march, on rivers, chorus**
 
-> Sing, Selunna, sing for ever,  
-> For the pride of all the land;  
-> Old the river, young the morning;  
-> Friend to friend and hand in hand.
+> Rise, Selunna, rise together,  
+> Let the chorus rise and ring;  
+> Lend a hand to every neighbour,  
+> While the lakes are bright with spring.
 
 **8.7.8.7, ABCB, march, on rivers, verse**
 
-> Land of love and ancient story,  
-> We have come a weary way;  
-> Hear your elders gladly singing;  
-> Evermore, come night, come day.
+> Land of bridges, land of rivers,  
+> We have conquered all our fears;  
+> Keep the lamp of welcome burning;  
+> Stronger for the passing years.
 
 **8.7.8.7, ABAB, hopeful, on sea, chorus**
 
-> Calderwyn, our song and glory,  
-> Bless the fleet and bless the shore;  
-> Tell the children all the story;  
-> Sing it now and evermore.
+> When the evening tide is turning,  
+> Let the joy we keep be true;  
+> In the dark the lamp is burning;  
+> Calderwyn, we sing for you.
 
 **8.7.8.7, ABAB, hopeful, on sea, verse**
 
-> Home of humble sons and daughters,  
+> Land where friend and friend are meeting,  
 > Raise the sail and greet the day;  
-> Sing it, wind, and sing it, waters;  
+> Give the homeward fleet a greeting;  
 > Step by step and all the way.
 
 **8.7.8.7, ABAB, pastoral, on rivers, chorus**
 
-> Kwaz, be glad and just for ever,  
-> Watch the years go rolling by;  
-> Bound by truth that none shall sever,  
-> Let the banners proudly fly.
+> Kwaz, be free and just for ever,  
+> While the river seeks the sea;  
+> May your friendship fail you never;  
+> Bold we are and brave shall be.
 
 **8.7.8.7, ABAB, pastoral, on rivers, verse**
 
-> Land of love and ancient story,  
-> Join the strong and joyful band;  
-> One in heart and one in glory;  
-> Friend to friend and hand in hand.
+> Land that gives the stranger greeting,  
+> Cross the bridge and lend a hand;  
+> Friend and stranger here are meeting;  
+> Bank to bank, a single land.
 
 **8.7.8.7, ABCB, solemn, on sea, chorus**
 
 > Valderona, ours for ever,  
-> Wind and wave have made us one;  
-> This our song and this our story;  
-> While there shines a morning sun.
+> Here the sea and sky are wide;  
+> Side by side we live as neighbours;  
+> Steady as the turning tide.
 
 **8.7.8.7, ABCB, solemn, on sea, verse**
 
-> Land of sail and shining ocean,  
-> Firm we stand on common ground;  
-> Keep the harbour lantern burning;  
-> Each to each by friendship bound.
+> Land of gulls and windswept harbours,  
+> Wind and wave have made us one;  
+> Hold us fast when storms are breaking;  
+> Till the last of days is done.
 
 **8.6.8.6, ABCB, march, on rivers, chorus**
 
-> With every voice in every town,  
-> Come, build the land anew;  
-> O bless the garden and the bank;  
-> Selunna, bold and true.
+> Selunna, ever glad and proud,  
+> The bells of morning ring;  
+> From bridge to mill a single song;  
+> As green as hills in spring.
 
 **8.6.8.6, ABCB, march, on rivers, verse**
 
-> O land of banks and ancient fords,  
-> Now guard what we defend;  
-> Come, mills and bridges, join the song;  
-> Together to the end.
+> O land of sun and gentle rain,  
+> Look up, the sun is high;  
+> O keep us true, and keep us bright;  
+> As years go rolling by.
 
 **8.6.8.6, AABB, hopeful, on sea, chorus**
 
@@ -396,107 +396,107 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **8.6.8.6, AABB, hopeful, on sea, verse**
 
-> Let every harbour ring with song,  
-> Come, sing it loud and long;  
+> Look up, look up, the sun is high,  
+> Now let the banners fly;  
 > O guide our sailors through the night,  
 > By star and lantern light.
 
 **8.6.8.6, ABAB, pastoral, on rivers, chorus**
 
-> O Kwaz, O Kwaz, our home, our land,  
-> The song is ours to sing;  
-> Go forth with strength in heart and hand;  
-> Whatever years may bring.
+> O Kwaz, O Kwaz, our pride, our song,  
+> Now guard what we defend;  
+> O keep us free, and keep us strong;  
+> Together to the end.
 
 **8.6.8.6, ABAB, pastoral, on rivers, verse**
 
-> O land of banks and peaceful mills,  
+> O land of meadow, hill and plain,  
 > The river knows its way;  
-> From golden fords to quiet hills,  
+> In summer sun and autumn rain,  
 > Go forth, and come what may.
 
 **8.6.8.6, ABCB, solemn, on sea, chorus**
 
-> Wherever wind and water meet,  
-> Now all together, sing;  
 > O Valderona, land of hope,  
-> Whatever years may bring.
+> Now let the banners fly;  
+> Our ships go out, our ships come home,  
+> And gulls are in the sky.
 
 **8.6.8.6, ABCB, solemn, on sea, verse**
 
-> O daughter of the wind and wave,  
+> O land of sun and gentle rain,  
 > The tide is running free;  
-> The bays and harbours know our name;  
+> We love the lighthouse and the bay;  
 > In all we hope to be.
 
 **8.6.8.6, AABB, march, on rivers, chorus**
 
-> Beneath a wide and starry dome,  
-> One people and one home;  
+> From mountain wall to river strand,  
+> The bridges join the land;  
 > Let every voice be raised in song;  
 > And Teland shall be strong.
 
 **8.6.8.6, AABB, march, on rivers, verse**
 
-> O land of love and land of pride,  
-> The land is bright and wide;  
-> Go forward, friends, and never fear;  
-> From year to passing year.
+> O land of meadow, hill and tree,  
+> Our joys are proud and free;  
+> Sing out, and let the hills reply;  
+> And let our banners fly.
 
 **7.7.7.7, AABB, hopeful, on sea, chorus**
 
-> Every voice takes up the song;  
-> Here we live and here belong;  
+> Deep the roots and holding fast;  
+> What we build, we build to last;  
 > Teach the children to be true;  
 > Calderwyn, we sing for you.
 
 **7.7.7.7, AABB, hopeful, on sea, verse**
 
-> Home of all who sail the sea,  
-> Here the old and young are free;  
+> Land of sunshine and of rain,  
+> Many voices, one refrain;  
 > Guard your people, guard your land;  
 > So we pledge with heart and hand.
 
 **7.7.7.7, ABAB, pastoral, on rivers, chorus**
 
-> Kwaz, O Kwaz, our song, our light,  
-> Guard your people, guard your land;  
-> We have known the darkest night;  
-> Side by side, as one we stand.
+> Kwaz, O Kwaz, our light, our song,  
+> Light the lamp and show the way;  
+> Here we live and here belong;  
+> Here our hearts are glad to stay.
 
 **7.7.7.7, ABAB, pastoral, on rivers, verse**
 
-> Greet the dawn and bless the day,  
-> For the days we shall not see;  
-> Light the lamp and show the way;  
+> Be to each a faithful friend,  
+> While the river seeks the sea;  
+> Keep the gardens that we tend;  
 > So it was, and so shall be.
 
 **7.7.7.7, ABCB, solemn, on sea, chorus**
 
-> Still the beacon keeps its light,  
+> Deep the roots and holding fast,  
 > Where the old and young belong;  
-> Every tide shall bring us home;  
+> Wind and wave have made us one;  
 > Valderona, hear our song.
 
 **7.7.7.7, ABCB, solemn, on sea, verse**
 
-> We have sailed through storm and gale;  
+> Still the beacon keeps its light;  
 > Ours the shore and ours the sea;  
-> Wind and wave have made us one;  
+> We have sailed through storm and gale;  
 > All we are and hope to be.
 
 **7.7.7.7, AABB, march, on rivers, chorus**
 
-> Teland, Teland, brave and strong,  
-> Here we live and here belong;  
-> Every river knows its way,  
-> While the lakes are bright with day.
+> Word is matched by honest deed;  
+> Help is here for those in need;  
+> Sing for Teland, sing as one,  
+> While the lakes are bright with sun.
 
 **7.7.7.7, AABB, march, on rivers, verse**
 
-> Land of river, bridge and mill,  
-> Keep the joy and bless the hill;  
-> Let our many hearts be one,  
+> Land where hopes and hearts are high,  
+> Let the banners proudly fly;  
+> Finish what we have begun,  
 > Till the work of peace is done.
 
 **7.7.7.7, ABAB, hopeful, on sea, chorus**
@@ -513,72 +513,72 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 > Here the sea and sky are wide;  
 > Turning always to the light.
 
-**Free (8.6.8.6), ABAB, pastoral, on rivers, chorus**
+**Free (7.6.7.6), ABAB, pastoral, on rivers, chorus**
 
-> O Kwaz, O Kwaz, our pride, our song,  
-> Our work is well begun;  
-> Our dreams are high, our hearts are strong;  
-> Our many streams are one.
+> Rain has filled the river wide;  
+> Our hearts are proud and true;  
+> Here is joy and here is pride;  
+> O Kwaz, we sing for you.
 
 **Free (8.6.8.8), ABAB, pastoral, on rivers, verse**
 
-> O land of halls and peaceful mills,  
-> There's work for all to do;  
-> From sunlit springs to ancient hills,  
-> The years have taught us to be true.
+> O land of lake and summer rain,  
+> The bridges join the land;  
+> From mountain peak to open plain,  
+> With faithful hearts we take our stand.
 
-**Free (8.6.8.6), ABCB, solemn, on sea, chorus**
+**Free (8.6.8.8), ABCB, solemn, on sea, chorus**
 
-> When storm and darkness hide the shore,  
-> The land is green and wide;  
-> O Valderona, proud and just,  
-> As steady as the tide.
+> O Valderona, strong and just,  
+> The sea has made us one;  
+> Let every harbour ring with song;  
+> Until the last of days is done.
 
 **Free (7.8.7.8), ABCB, solemn, on sea, verse**
 
-> When the storm is on the deep,  
-> Let every harbour ring with song;  
-> Watch the years go rolling by;  
-> For ever bright, for ever strong.
+> Though the waves be wild and high,  
+> Go forward, friends, and never fear;  
+> Make of every house a home;  
+> In every heart, from year to year.
 
-**Free (7.6.7.6), AABB, march, on rivers, chorus**
+**Free (8.6.8.6), AABB, march, on rivers, chorus**
 
-> Teland, Teland, just and bold,  
-> The land is ours to hold;  
-> All our streams run down as one;  
-> Until our work is done.
+> Then sing, O Teland, sing as one,  
+> Until the day is done;  
+> O land of lake and summer rain,  
+> And here we shall remain.
 
 **Free (8.6.8.8), AABB, march, on rivers, verse**
 
-> O land of joy and land of pride,  
-> The land is fair and wide;  
-> Though far away or near at hand,  
-> With loyal hearts we take our stand.
+> O land of all we hope to be,  
+> Flow on from hill to sea;  
+> Wherever running waters go,  
+> The mill-wheel turns, the waters flow.
 
-**Free (8.7.8.7), ABAB, hopeful, on sea, chorus**
+**Free (8.6.8.6), ABAB, hopeful, on sea, chorus**
 
-> This our song and this our story,  
-> And the gulls are in the sky;  
-> O Selunna, land of glory,  
-> Glad of heart, with heads held high.
+> Selunna, ever bold and strong,  
+> Each morning makes us new;  
+> Let every harbour ring with song;  
+> We pledge our hearts to you.
 
 **Free (8.6.8.8), ABAB, hopeful, on sea, verse**
 
-> By all the ships our fathers knew,  
-> O bless the ships at sea;  
-> The land we love is fair and true;  
-> The sea is ours, and we are free.
+> From harbour wall to open sea,  
+> Go forth, and come what may;  
+> Our songs are high, our hearts are free;  
+> And here our hearts shall ever stay.
 
 **Free (8.6.8.6), ABCB, pastoral, on rivers, chorus**
 
-> The river runs, the river sings,  
-> And all the rivers sing;  
+> The song goes up from every door,  
+> And onward still we go;  
 > O Calderwyn, the proud and fair,  
-> As green as hills in spring.
+> And stronger as we grow.
 
 **Free (8.6.8.6), ABCB, pastoral, on rivers, verse**
 
-> Where the bridge has cast its shadow,  
-> Now guard what we defend;  
+> Where the country lanes are meeting,  
+> Be each to each a friend;  
 > Land of bridges, land of rivers,  
-> Together to the end.
+> The land that we defend.

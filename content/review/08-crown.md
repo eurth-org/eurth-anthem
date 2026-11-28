@@ -251,9 +251,9 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **8.7.8.7, ABAB, solemn, on crown, chorus**
 
-> From the walls the flag is streaming;  
+> Throne and people stand together;  
 > Here we live and here belong;  
-> Gardens sing and walls are dreaming;  
+> Hand in hand we face the weather;  
 > Teland, Teland, hear our song.
 
 **8.7.8.7, ABAB, solemn, on crown, verse**
@@ -273,9 +273,9 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 **8.7.8.7, ABCB, march, on crown, verse**
 
 > Realm of old and royal story,  
-> What we sow our children reap;  
-> Sound the trumpets, set them ringing;  
-> Promises are ours to keep.
+> Here our hopes at last are found;  
+> Bless the crown and bless the nation;  
+> Firm upon our native ground.
 
 **8.7.8.7, ABAB, hopeful, on crown, chorus**
 
@@ -294,57 +294,57 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 **8.7.8.7, ABAB, pastoral, on crown, chorus**
 
 > Kwaz, be free and just for ever,  
-> For the days we shall not see;  
+> On foundations made of stone;  
 > May your friendship fail you never;  
-> Bold we are and brave shall be.
+> Faithful to the ancient throne.
 
 **8.7.8.7, ABAB, pastoral, on crown, verse**
 
 > Realm of old and royal story,  
-> Join the strong and joyful band;  
+> Tell the children what we know;  
 > One in heart and one in glory;  
-> Crown and people, heart and hand.
+> Planting what the years shall show.
 
 **8.7.8.7, ABCB, solemn, on crown, chorus**
 
-> Valderona, strong and humble,  
-> Crown and people stand as one;  
-> Hearts and voices raised together;  
-> While there shines a morning sun.
+> Since the day of coronation,  
+> Sing it out and sing it clear;  
+> Valderona, all together,  
+> And the spring is drawing near.
 
 **8.7.8.7, ABCB, solemn, on crown, verse**
 
-> Kingdom by the brave defended,  
-> What we sow our children reap;  
-> Sound the trumpets, set them ringing;  
-> Promises are ours to keep.
+> Land of throne and ancient meadows,  
+> Crown and people stand as one;  
+> Keep the throne in strength and justice;  
+> Till the last of days is done.
 
 **8.6.8.6, ABCB, march, on crown, chorus**
 
-> O sing, Selunna, sing as one,  
+> Selunna, ever strong and bold,  
 > Now keep the oath we swore;  
-> Our oath is old, our hearts are true;  
-> In joy for evermore.
+> Let trumpets sound and banners fly;  
+> Our song for evermore.
 
 **8.6.8.6, ABCB, march, on crown, verse**
 
 > O land of sceptre, crown and throne,  
-> Now guard what we defend;  
-> Let hope and honour light the way;  
-> And each to each a friend.
+> Let every quarrel cease;  
+> Let old and young together sing;  
+> And may our joys increase.
 
 **8.6.8.6, AABB, hopeful, on crown, chorus**
 
-> O Calderwyn, our steadfast land,  
+> O Calderwyn, our lovely land,  
 > United, hand in hand;  
-> From castle gate to cottage door,  
-> Now keep the oath we swore.
+> Our oath is old, our hearts are true;  
+> We pledge our hearts to you.
 
 **8.6.8.6, AABB, hopeful, on crown, verse**
 
-> Let trumpets sound and banners fly,  
-> Lift up the song on high;  
-> Let every voice be raised in song,  
+> Sing out, and let the hills reply,  
+> Look up, the sun is high;  
+> Come, homes and valleys, join the song,  
 > And sing it loud and long.
 
 **8.6.8.6, ABAB, pastoral, on crown, chorus**
@@ -357,174 +357,174 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 **8.6.8.6, ABAB, pastoral, on crown, verse**
 
 > O realm of honour and renown,  
-> The banners greet the day;  
+> We guard the ancient throne;  
 > Beneath the banner of the crown,  
-> Go forth, and come what may.
+> Now reap what we have sown.
 
 **8.6.8.6, ABCB, solemn, on crown, chorus**
 
-> Together we have come so far,  
-> And here we all belong;  
-> Our fathers sowed, and we have grown;  
-> O Valderona, strong.
+> O Valderona, land of hope,  
+> Now all together, sing;  
+> The crown is bright, the realm is strong,  
+> And all the echoes ring.
 
 **8.6.8.6, ABCB, solemn, on crown, verse**
 
-> O realm of honour and renown,  
-> With heart and voice we sing;  
-> The land we love is fair and proud;  
-> Whatever years may bring.
+> O land of sun and gentle rain,  
+> Our many hearts are one;  
+> We love the palace and the court;  
+> Until our work is done.
 
 **8.6.8.6, AABB, march, on crown, chorus**
 
-> O Teland, ever just and strong,  
-> Come, sing it loud and long;  
-> Let trumpets sound and banners fly;  
-> As years go rolling by.
+> O Teland, ever bold and true,  
+> Each morning makes us new;  
+> Stand fast, stand firm, through night and war;  
+> Our song for evermore.
 
 **8.6.8.6, AABB, march, on crown, verse**
 
-> O land of sceptre, crown and throne,  
-> The palace is our own;  
-> Go forward, friends, and come what may;  
-> For ever and a day.
+> O land we cherish night and day,  
+> Our hopes are here to stay;  
+> Sing out, and let the hills reply;  
+> And let our banners fly.
 
 **7.7.7.7, AABB, hopeful, on crown, chorus**
 
-> Keep the gardens that we tend,  
-> Now and to the very end;  
+> By our works shall we be known;  
+> Loyal hearts surround the throne;  
 > Teach the children to be true;  
 > Calderwyn, we sing for you.
 
 **7.7.7.7, AABB, hopeful, on crown, verse**
 
-> Land beneath a faithful crown,  
-> We are one from gate to town;  
-> Stand together, strong and bold;  
-> New in hope, in honour old.
+> Land where hopes and hearts are high,  
+> Still the royal banners fly;  
+> Guard your people, guard your land;  
+> Friend to friend and hand in hand.
 
 **7.7.7.7, ABAB, pastoral, on crown, chorus**
 
 > Kwaz, O Kwaz, our light, our song,  
-> Hold the court and hold it fast;  
+> Light the lamp and show the way;  
 > Here we live and here belong;  
-> Worthy of a noble past.
+> Here our hearts are glad to stay.
 
 **7.7.7.7, ABAB, pastoral, on crown, verse**
 
-> Let our many hearts be one,  
-> For the days we shall not see;  
-> Finish what we have begun;  
-> So it was, and so shall be.
+> Let the joyful song resound,  
+> Till the seeds we set have grown;  
+> Pass the cup of welcome round;  
+> Faithful to the ancient throne.
 
 **7.7.7.7, ABCB, solemn, on crown, chorus**
 
-> Every hall has heard the horn,  
+> Hear the bells of morning sound,  
 > Where the old and young belong;  
-> Crown and people stand as one;  
+> Old the oath and firm the hand;  
 > Valderona, hear our song.
 
 **7.7.7.7, ABCB, solemn, on crown, verse**
 
+> Every hall has heard the horn;  
 > Just the law and mild the reign;  
 > Still the royal banners fly;  
-> Old the oath and firm the hand;  
-> While the years go rolling by.
+> Not a hope was held in vain.
 
 **7.7.7.7, AABB, march, on crown, chorus**
 
-> Teland, Teland, brave and strong,  
-> Here we live and here belong;  
-> Every hall has heard the horn,  
-> For the crown is justly worn.
+> Teland, Teland, true and bright,  
+> Guard the crown and guard the right;  
+> From the first until the last,  
+> Hold the court and hold it fast.
 
 **7.7.7.7, AABB, march, on crown, verse**
 
-> Kingdom old and ever new,  
-> Teach the children to be true;  
-> Serve the realm with heart and hand,  
-> For the joy of all the land.
+> Land beneath a kindly sky,  
+> Lift the song and raise it high;  
+> Keep the oath our founders swore,  
+> Through the storm and through the war.
 
 **7.7.7.7, ABAB, hopeful, on crown, chorus**
 
-> O Selunna, just and bright,  
-> Guard your people, guard your land;  
-> Keep us proud through flood and night;  
-> Friend to friend and hand in hand.
+> O Selunna, bold and strong,  
+> Serve the realm with heart and hand;  
+> Every gate has heard our song;  
+> This our light and this our land.
 
 **7.7.7.7, ABAB, hopeful, on crown, verse**
 
-> Land where all our hearts belong,  
+> Land of sceptre, crown and throne,  
 > Guard the crown and guard the right;  
-> Every throne has heard our song;  
+> What we planted, we have grown;  
 > Turning always to the light.
 
 **Free (8.6.8.6), ABAB, pastoral, on crown, chorus**
 
 > O Kwaz, our kingdom, firm and strong,  
-> Be true, be glad, be bright;  
+> Be proud, be glad, be true;  
 > From throne to court a single song;  
-> For crown and realm and right.
+> We pledge our hearts to you.
 
 **Free (8.6.8.8), ABAB, pastoral, on crown, verse**
 
-> O realm of honour and renown,  
-> There's work for all to do;  
-> Beneath the banner of the crown,  
-> Our oath is old, our hearts are true.
+> O land of meadow, hill and plain,  
+> Our hopes are here to stay;  
+> In summer sun and autumn rain,  
+> The children laugh, the children play.
 
 **Free (8.6.8.8), ABCB, solemn, on crown, chorus**
 
 > O Valderona, strong and just,  
 > The song is ours to sing;  
-> O keep the oath our fathers swore;  
+> Now all together, loud and clear;  
 > As fresh as hillsides in the spring.
 
 **Free (7.8.7.8), ABCB, solemn, on crown, verse**
 
-> Since the crown was first bestowed,  
-> Go forward, friends, and come what may;  
-> Lift the heart and banish fear;  
-> And here our hearts shall ever stay.
+> While the royal standard flies,  
+> Keep faith with all that we have won;  
+> Make of every house a home;  
+> Until the last of days is done.
 
-**Free (8.6.8.8), AABB, march, on crown, chorus**
+**Free (8.7.8.7), AABB, march, on crown, chorus**
 
-> O Teland, Teland, just and strong,  
-> One people and one song;  
-> Be bright, be fair, be firm of heart;  
-> And nothing sets our hearts apart.
+> O Teland, land of royal walls,  
+> Bless the gates and bless the halls;  
+> The road runs straight across the plain;  
+> Not a hope was held in vain.
 
 **Free (8.6.8.8), AABB, march, on crown, verse**
 
-> O realm of honour and renown,  
-> Stand true beside the crown;  
-> In days of old, in days to be,  
-> Our hopes are high, our hearts are free.
+> O land of sceptre, crown and throne,  
+> Now reap what we have sown;  
+> By ancient law and ancient right,  
+> The fields are wide, the skies are bright.
 
-**Free (7.7.8.6), ABAB, hopeful, on crown, chorus**
+**Free (8.6.8.6), ABAB, hopeful, on crown, chorus**
 
-> O Selunna, proud and strong,  
-> Sing it loud and sing it clear;  
-> From hearth to court a single song;  
-> The land we hold most dear.
+> Selunna, ever bold and strong,  
+> Our oath is old and true;  
+> Come, courts and gardens, join the song;  
+> We pledge our hearts to you.
 
 **Free (8.6.8.8), ABAB, hopeful, on crown, verse**
 
-> Wherever in the world we roam,  
-> Now keep the oath we swore;  
-> We share one hope, one hearth, one home;  
-> We keep it now and evermore.
+> Though far away or near at hand,  
+> Go forth, and come what may;  
+> With humble hearts we take our stand;  
+> And here our hearts shall ever stay.
 
 **Free (8.6.8.6), ABCB, pastoral, on crown, chorus**
 
-> Our oath is old, our hearts are true,  
-> And banners fill the hall;  
-> O Calderwyn, the proud and brave,  
-> We sing it, one and all.
+> A loyal people guards the throne,  
+> From castle wall to shore;  
+> O Calderwyn, the proud and fair,  
+> Our song for evermore.
 
 **Free (8.6.8.6), ABCB, pastoral, on crown, verse**
 
-> Under banners old and royal,  
-> Now keep the oath we swore;  
+> While the ancient throne is standing,  
+> Now make a joyful sound;  
 > Kingdom by the brave defended,  
-> As true as those before.
+> By love and honour bound.

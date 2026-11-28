@@ -308,16 +308,16 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 **8.7.8.7, ABCB, march, on north, chorus**
 
 > Rise, Selunna, rise together,  
-> Let the chorus rise and ring;  
-> Gather in when night is falling,  
-> While the pines are bright with spring.
+> Let our many hearts be one;  
+> Raise the chorus loud as thunder,  
+> While the pines are bright with sun.
 
 **8.7.8.7, ABCB, march, on north, verse**
 
 > Land of snow and northern starlight,  
-> We shall see a brighter day;  
-> Light the lamps against the winter;  
-> Step by step and all the way.
+> Here we plant and here we grow;  
+> Gather in when night is falling;  
+> Warm of heart in frost and snow.
 
 **8.7.8.7, ABAB, hopeful, on mountains, chorus**
 
@@ -335,87 +335,87 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **8.7.8.7, ABAB, pastoral, on north, chorus**
 
-> Kwaz, be glad and just for ever,  
-> Let the banners proudly fly;  
-> Bound by truth that none shall sever,  
-> Watch the years go rolling by.
+> Kwaz, be true and proud for ever,  
+> Light the lamp against the night;  
+> May your friendship fail you never;  
+> Heart and hand, we shall be bright.
 
 **8.7.8.7, ABAB, pastoral, on north, verse**
 
-> Land of love and ancient story,  
-> Lift the heart and banish fear;  
-> One in heart and one in glory;  
-> Hold it close and hold it dear.
+> Hope of every generation,  
+> Tell the children what we know;  
+> Love and glory our foundation;  
+> Warm of heart in frost and snow.
 
 **8.7.8.7, ABCB, solemn, on mountains, chorus**
 
 > Valderona, ours for ever,  
-> Firm we stand on common ground;  
-> This our song and this our story;  
-> Free of heart and honour bound.
+> Every peak is crowned with light;  
+> Side by side we live as neighbours;  
+> Through the day and through the night.
 
 **8.7.8.7, ABCB, solemn, on mountains, verse**
 
-> Land of pine and purple heather,  
-> Here the old and young are free;  
-> Sound the horn across the valleys;  
-> So it was, and so shall be.
+> Daughter of the cloud and thunder,  
+> Still we tend the ancient flame;  
+> Guard the pass and hold the highlands;  
+> Proud to bear and bless the name.
 
 **8.6.8.6, ABCB, march, on north, chorus**
 
-> Selunna, land of pride and love,  
-> We sing with all our heart;  
-> The daybreak breaks on pine and fjord;  
-> And never drift apart.
+> O sing, Selunna, sing as one,  
+> Now all together, sing;  
+> We ask no glory and no fame;  
+> As green as hills in spring.
 
 **8.6.8.6, ABCB, march, on north, verse**
 
 > O land of snow and northern light,  
-> Now let the banners fly;  
-> Go forth with hope in heart and hand;  
-> As years go rolling by.
+> Be steady, hand and heart;  
+> Come, pines and meadows, join the song;  
+> A new and hopeful start.
 
 **8.6.8.6, AABB, hopeful, on mountains, chorus**
 
 > O Calderwyn, our noble land,  
 > United, hand in hand;  
-> From pass to peak, from slope to glen,  
-> Sing out, and sing again.
+> Wherever willing hands are found,  
+> Now make a joyful sound.
 
 **8.6.8.6, AABB, hopeful, on mountains, verse**
 
-> O guard the pass and keep the way,  
+> Go forward, friends, and come what may,  
 > Climb on and greet the day;  
 > Stand firm as mountains, proud and high,  
 > Till echoes fill the sky.
 
 **8.6.8.6, ABAB, pastoral, on north, chorus**
 
-> O Kwaz, the free, the proud, the strong,  
-> The stars are sharp and clear;  
-> Come, streams and glaciers, join the song;  
-> The land we hold most dear.
+> O Kwaz, O Kwaz, our song, our land,  
+> Now let the banners fly;  
+> Go forth with peace in heart and hand;  
+> As years go rolling by.
 
 **8.6.8.6, ABAB, pastoral, on north, verse**
 
-> O land of snow and northern light,  
-> The story shall be told;  
+> O land of long and gentle light,  
+> We each shall do our part;  
 > As sure as morning follows night,  
-> Be proud, be true, be bold.
+> Be steady, hand and heart.
 
 **8.6.8.6, ABCB, solemn, on mountains, chorus**
 
-> Together we have come so far,  
-> And all the echoes ring;  
-> The peaks are white, the sky is wide;  
-> O Valderona, sing.
+> We set our course by one bright star,  
+> And eagles ride the air;  
+> Now lift the song from peak to pass;  
+> O Valderona, fair.
 
 **8.6.8.6, ABCB, solemn, on mountains, verse**
 
-> O daughter of the peak and sky,  
-> We stand on common ground;  
-> The land we love is fair and proud;  
-> By love and honour bound.
+> O land of sun and gentle rain,  
+> United, hand in hand;  
+> The pines and highlands know our name;  
+> As once our elders planned.
 
 **8.6.8.6, AABB, march, on north, chorus**
 
@@ -426,80 +426,80 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **8.6.8.6, AABB, march, on north, verse**
 
-> O land of snow and northern light,  
+> O land of long and gentle light,  
 > The snow is deep and white;  
-> Let every heart be of good cheer;  
-> From year to passing year.
+> Sing out, and let the hills reply;  
+> And let our banners fly.
 
 **7.7.7.7, AABB, hopeful, on mountains, chorus**
 
-> Firm as mountains, here we stand;  
-> Glad of heart and fair of hand;  
+> Many roads, and here we came;  
+> Stone and summit know our name;  
 > Teach the children to be true;  
 > Calderwyn, we sing for you.
 
 **7.7.7.7, AABB, hopeful, on mountains, verse**
 
-> Land of eagle, cloud and height,  
-> Every peak is crowned with light;  
+> Land that lights us on our way,  
+> We shall see a brighter day;  
 > Lift the song and raise it high;  
 > Sure as mountains meet the sky.
 
 **7.7.7.7, ABAB, pastoral, on north, chorus**
 
-> Kwaz, O Kwaz, our song, our light,  
-> Guard your people, guard your land;  
-> We have known the darkest night;  
-> Side by side, as one we stand.
+> Kwaz, O Kwaz, our light, our song,  
+> Sing it loud from snow to pine;  
+> Here we live and here belong;  
+> Till the stars forget to shine.
 
 **7.7.7.7, ABAB, pastoral, on north, verse**
 
-> Let us build and let us grow,  
-> Through the dark and through the cold;  
-> Keep us warm through frost and snow;  
-> Long as tales like ours are told.
+> Walk together to the end,  
+> Till the scattered all are found;  
+> Keep the gardens that we tend;  
+> Free of heart and honour bound.
 
 **7.7.7.7, ABCB, solemn, on mountains, chorus**
 
-> Firm as mountains, here we stand,  
+> Slow the seasons come and go,  
 > Where the old and young belong;  
-> Every peak is crowned with light;  
+> Stone and summit know our name;  
 > Valderona, hear our song.
 
 **7.7.7.7, ABCB, solemn, on mountains, verse**
 
 > Here the eagle makes her home;  
-> Stone and summit know our name;  
-> We were cradled in the heights;  
-> Yesterday and now the same.
+> Firm as mountains, here we stand;  
+> Steep the road and strong the will;  
+> Friend to friend and hand in hand.
 
 **7.7.7.7, AABB, march, on north, chorus**
 
-> Teland, Teland, brave and strong,  
-> Raise the banner, raise the song;  
-> Though the years may come and go,  
-> Stars are bright above the snow.
+> Teland, ever brave and strong,  
+> Here we live and here belong;  
+> We have known the frost and cold,  
+> As it was in days of old.
 
 **7.7.7.7, AABB, march, on north, verse**
 
-> Land of snow and northern light,  
-> Light the lamp against the night;  
+> Land where sun and starlight shine,  
+> Keep the joy and bless the pine;  
 > Let our many hearts be one,  
 > Till the work of peace is done.
 
 **7.7.7.7, ABAB, hopeful, on mountains, chorus**
 
 > O Selunna, bold and strong,  
-> Let the chorus rise and ring;  
+> Hold the pass and keep the way;  
 > Every slope has heard our song;  
-> This we promise, this we sing.
+> Evermore, come night, come day.
 
 **7.7.7.7, ABAB, hopeful, on mountains, verse**
 
-> Land of eagle, cloud and height,  
-> Stand as mountains stand, and stay;  
-> Every peak is crowned with light;  
-> Now, tomorrow and today.
+> Land of mountain, pine and stone,  
+> Climb together to the height;  
+> What we planted, we have grown;  
+> Turning always to the light.
 
 **Free (8.6.8.6), ABAB, pastoral, on north, chorus**
 
@@ -510,38 +510,38 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **Free (8.6.8.8), ABAB, pastoral, on north, verse**
 
-> O land of snow and northern light,  
-> There's work for all to do;  
-> As sure as morning follows night,  
-> The years have taught us to be true.
+> O land that lights us on our way,  
+> We welcome great and small;  
+> From break of dawn to close of day,  
+> Our doors are wide, our trees are tall.
 
 **Free (8.6.8.8), ABCB, solemn, on mountains, chorus**
 
-> O Valderona, strong and just,  
-> We sing with all our heart;  
-> Now all together, loud and clear;  
-> And nothing sets our hearts apart.
+> O Valderona, land of peace,  
+> The song is ours to sing;  
+> Go forward, friends, and come what may;  
+> As fresh as hillsides in the spring.
 
 **Free (7.8.7.8), ABCB, solemn, on mountains, verse**
 
-> From the valley to the peak,  
-> Go forward, friends, and come what may;  
-> Join the strong and joyful band;  
-> And here our hearts shall ever stay.
+> Though the path be steep and long,  
+> Keep faith with all that we have won;  
+> Welcome all the years to come;  
+> Until the last of days is done.
 
 **Free (8.6.8.6), AABB, march, on north, chorus**
 
 > O Teland, ever glad and true,  
 > Come, build the land anew;  
-> Stand fast, stand firm, through war and snow;  
-> As founders long ago.
+> Go forth with pride in heart and hand;  
+> As once our founders planned.
 
 **Free (8.6.8.8), AABB, march, on north, verse**
 
 > O land of snow and northern light,  
 > Stand strong through ice and night;  
-> Wherever in the world we roam,  
-> We share one hope, one hearth, one home.
+> When winter comes with frost and snow,  
+> The seasons come, the seasons go.
 
 **Free (8.7.8.7), ABAB, hopeful, on mountains, chorus**
 
@@ -552,21 +552,21 @@ Twenty choruses and twenty verses, made by the generator from the whole bank as 
 
 **Free (8.6.8.8), ABAB, hopeful, on mountains, verse**
 
-> By all the crags our fathers knew,  
-> Climb on and greet the day;  
-> The land we love is fair and true;  
-> And here our hearts shall ever stay.
+> From valley floor to mountain crown,  
+> Now make a joyful sound;  
+> The daybreak breaks on peak and town;  
+> Together on our native ground.
 
 **Free (8.6.8.6), ABCB, pastoral, on north, chorus**
 
-> The night is long, the stars are near,  
-> Wherever we may go;  
+> The snow lies deep on field and pine,  
+> And onward still we go;  
 > O Calderwyn, the proud and fair,  
 > And warm in frost and snow.
 
 **Free (8.6.8.6), ABCB, pastoral, on north, verse**
 
-> Under stars of northern winter,  
-> Now let the banners fly;  
-> Land of snow and northern starlight,  
-> As years go rolling by.
+> Through the long and frozen darkness,  
+> Be steady, hand and heart;  
+> Land of pine and silent winter,  
+> A new and hopeful start.
