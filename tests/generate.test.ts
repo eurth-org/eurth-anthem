@@ -375,9 +375,9 @@ describe('the generator', () => {
       }
     }
     // How often a line has another that could stand in its place under every rule. With the core
-    // batch alone it was about three in four; with all eleven batches it is nearly nine in ten.
-    // What holds it back is a rhyme sound with only two words for a part: add a third (0.9 by launch).
-    expect(changed / asked).toBeGreaterThan(0.8);
+    // batch alone it was about three in four; with eleven batches nearly nine in ten; batch 12,
+    // written for the lines that stood alone on their rhyme, brought it past nine in ten.
+    expect(changed / asked).toBeGreaterThan(0.9);
     expect(rerollLine(bank, base, generate(bank, base, 1).anthem, { stanza: 9, line: 9 }, 1).notes).toEqual([]);
   });
 

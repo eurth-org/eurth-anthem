@@ -20,7 +20,7 @@ import type { BatchSource } from './types.ts';
 export const mates: BatchSource = {
   id: 'mates',
   title: 'Rhyme mates, rivers and revolution',
-  reviewed: false,
+  reviewed: true,
 
   classes: {},
 
