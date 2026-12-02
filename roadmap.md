@@ -12,6 +12,8 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 **Later on 28 November 2026.** Batch 12 (`src/anthem/bank/mates.ts`, 327 lines: rhyme mates, and more for rivers and revolution) was drafted and Stijn approved it the same evening. All twelve batches are reviewed and the bank a launch build ships is the whole bank, 2,280 lines. Batch 12 was written for the lines that stood alone on their rhyme, which is what made "write this line again" hand the same line back: over 34,560 re-rolls a line changed 87.9% of the time before and 93.8% with it, and the floor in `tests/generate.test.ts` is now 0.9. The examples were left as frozen.
 
+**2 December 2026.** @eurth/style 1.15 gives every page an About window (the About pill, the "?" button on the name's line and the ? key). Anthem now says what it does there in its own words: `about` in `eurth.config.mjs`, two paragraphs, where its search description stood in before. It lists no `keys`, as it has no keyboard shortcuts of its own (Phase 5, point 35).
+
 What is left before the door, in order:
 
 1. **Stijn's read of the guide and the glossary** (`content/guide.md`, `content/glossary.md`, or the pages themselves with `npm run preview`), **and a listen to the tunes.** Nobody has heard them yet: they were written and checked by rule and on paper, not by ear. Try several metres and moods and say what sounds wrong.
@@ -130,6 +132,10 @@ Plain TypeScript in `src/anthem/`, data in `src/anthem/bank/` and `data/`, tests
 32. **Save & share, and Export.** The share row gains Copy Markdown and holds the profile's Load and Save. The Export card has Markdown (first), wikitext and plain text, each to copy or download; Copy wikitext left the anthem's own row. The lyric sheet's picture downloads sit with it, after "Download as". **Done.**
 33. **Written pages from the shared parts, with pictures** (`src/content/pictures.ts`, `src/anthem/diagram.ts`): `PageHead` on all three; the guide in `eu-article` with `Toc`, its example verses as beat diagrams in `Figure`, the line that goes wrong and its repair side by side, a `Note`, and `eu-next` with a verse as sheet music; the glossary as `eu-terms` cards, ten of them with a picture (feet and metres on their beats, a lyric sheet, lines of sheet music); the examples as an `eu-gallery` of tiles, each with its first verse as a lyric sheet. Every picture is drawn at build time by Anthem's own code. **Done.**
 34. **The footer's thanks and animated icons.** Three `ThanksItem` lines (the hymn book's metrical index, the CMU dictionary, Bravura) in place of the one sentence; line-md icons on downloads, Edit lines, Copy lyrics and the way back to the generator. **Done.**
+
+### Phase 5: About (@eurth/style 1.15, done on 2 December)
+
+35. **About, in Anthem's own words** (`about` in `eurth.config.mjs`, feedback point 3): two paragraphs for the About window that comes with every page: what you set and what Anthem writes back, then where the lines come from, what each is checked for, and what you can do with them. The window itself is the package's. No `keys`: Anthem listens for no shortcut of its own. Two key handlers stay as they were and are not shortcuts: Enter in "A theme of your own" adds the theme, and any key or click shows the rest of the lines at once while they are being sung in. **Done.**
 
 ### After launch
 
