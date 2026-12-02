@@ -12,6 +12,12 @@ export const site = defineSite({
   title: 'Anthem: free online national anthem maker for worldbuilders',
   description: 'A free online national anthem maker for worldbuilders: original lyrics for your fictional nation in a real hymn metre, with a tune to sing them to. Runs in your browser; no account, no AI.',
   tagline: 'Words for your anthem',
+  // What Anthem does, for the About window on every page. It has no keyboard shortcuts of its
+  // own, so there is no "keys".
+  about: [
+    'Name your country, pick what it sings of and in what mood, and choose a metre and a rhyme scheme. Anthem writes verses and a chorus that scan, fits in your own words where the beat allows (the capital, a river, a hero), and adds a tune to sing them to.',
+    'No language model is involved: the lines come from phrase banks written for Anthem, each checked for syllables, stress and a true rhyme. Edit lines lets you write a line again, lock it or type over it. Play the tune, sing along as the syllables light up, and print the sheet music.',
+  ],
   pages: [
     { href: '/', label: 'Generator' },
     { href: '/examples/', label: 'Examples' },
