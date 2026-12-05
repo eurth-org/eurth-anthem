@@ -70,6 +70,7 @@ Decided here so every later step agrees.
 
 ## Next
 
+- **The launch holds its own door (5 December 2026).** GitHub starts scheduled runs hours late, so `launch.yml` is now scheduled every half hour from noon on 19 December to noon on 21 December, and the suite's doorkeeper (`@eurth/style` 1.16.0) lets the first run that arrives hold the door and open it at 00:00 on the minute. Nothing to do by hand on the night. Still to do once: a rehearsal, `gh workflow run launch.yml -f rehearsal=+4`, which walks the whole path with a pretend door and deploys nothing.
 ### Phase 1: the engine and the words
 
 Plain TypeScript in `src/anthem/`, data in `src/anthem/bank/` and `data/`, tests in `tests/`, as Flagwright keeps its engine in `src/flag/`. Commit and push after each step.
